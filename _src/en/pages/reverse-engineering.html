@@ -1,0 +1,81 @@
+<!--page {"key":"reverse-engineering","title":"Reverse Engineering","description":"We analyze how door locks, wall pads, air conditioners and control boards communicate, even with no documentation or public API, and connect them to an IoT platform. See our interoperability projects.","lead":"When equipment has no manufacturer documentation or is no longer supported, we analyze how it communicates, connect it again and keep it useful for longer."}-->
+<div class="inner">
+  <section class="sec" aria-labelledby="whyTitle">
+    <h2 class="sec-title" id="whyTitle">Why reverse engineering</h2>
+    <div class="prose">
+      <p>Most equipment on site works only the way its manufacturer intended. If the manufacturer ends its service, or there is no documentation, even equipment in perfect working order cannot be connected to other systems and ends up being replaced.</p>
+      <p>TabSpace observes the messages a device sends and receives, works out their structure, and connects the device to an IoT platform while leaving it in place. That cuts replacement costs and lets you run equipment from several manufacturers on one screen.</p>
+    </div>
+    <ul class="flow" aria-label="Analysis process">
+      <li><span class="ic">{{icon:pulse}}</span><div><b>Observe</b><span>Record communication during normal operation</span></div></li>
+      <li><span class="ic">{{icon:code}}</span><div><b>Interpret</b><span>Work out message structure and meaning</span></div></li>
+      <li><span class="ic">{{icon:wrench}}</span><div><b>Reproduce and connect</b><span>Verify in a test environment, then apply on site</span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="caseTitle">
+    <h2 class="sec-title" id="caseTitle">Projects</h2>
+    <p class="sec-desc">Customer and manufacturer names are withheld.</p>
+    <ul class="cards">
+      <li class="card">
+        <div class="head"><span class="badge tag">Discontinued service</span><span class="meta">2026</span></div>
+        <h3>Restoring wireless locks on commercial lockers</h3>
+        <p>The manufacturer had ended its service for these locks. We analyzed how they communicate and reconnected them to our own control server. Remote opening and status checks work again, and the locks stay in use without being replaced.</p>
+        <p class="meta more">Short-range wireless · Own control server</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Less cloud dependence</span><span class="meta">2026</span></div>
+        <h3>Local control of smart door locks in shared spaces</h3>
+        <p>We connected smart door locks in shared spaces to our own platform, so they run without an external cloud. Our app and web console provide remote opening, entry code management and entry history.</p>
+        <p class="meta more">Short-range wireless · Bridge · App and web console</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Analysis tool</span><span class="meta">2026</span></div>
+        <h3>Automatic communication analysis tool for wired equipment</h3>
+        <p>We built an on-site analysis tool for equipment that uses wired serial communication, such as wall pads (in-home control panels) and elevator call lines. It automatically finds message boundaries, checksums and field structure. By tracking the messages sent when a button is pressed, it quickly matches each message to its function.</p>
+        <p class="meta more">Wired serial · On-site web tool</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Appliance control</span><span class="meta">2026</span></div>
+        <h3>Capturing and replaying infrared remote signals</h3>
+        <p>We built a tool that captures and decodes signals from appliances with infrared remotes, such as air conditioners and fan coil units. With it, a site's fan coil units can now be controlled for heating and cooling from the IoT platform.</p>
+        <p class="meta more">Infrared · Signal database</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Hardware reuse</span><span class="meta">2026</span></div>
+        <h3>Our own firmware on existing access control boards</h3>
+        <p>We analyzed a customer's access control boards, worked out the circuit, and replaced the firmware with our own, written for the way the customer operates. Reusing the existing boards cut hardware replacement costs.</p>
+        <p class="meta more">Control board · Firmware</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Gateway compatibility</span><span class="meta">2026</span></div>
+        <h3>A compatible gateway for commercial air conditioners</h3>
+        <p>A gateway normally connects commercial air conditioners to the central monitoring system. We built a compatible device on a low-cost IoT board that works the same way, and the central system recognizes it just as it does the original gateway.</p>
+        <p class="meta more">HVAC · Compatible gateway</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Compatible module</span><span class="meta">2026</span></div>
+        <h3>A compatible communication module for apartment door locks</h3>
+        <p>We measured the expansion module slot in an apartment door lock to confirm its specification, then designed the circuit and firmware for a short-range wireless module that can take the place of the original.</p>
+        <p class="meta more">Door lock · Circuit and firmware design</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="ruleTitle">
+    <h2 class="sec-title" id="ruleTitle">Our working principles</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Equipment</th><td>We only work on equipment the customer owns or is authorized to operate.</td></tr>
+        <tr><th scope="row">Purpose</th><td>We only do analysis for interoperability, for dealing with a discontinued service or for reusing equipment.</td></tr>
+        <tr><th scope="row">Safety</th><td>We verify thoroughly in a test environment before applying anything on site, and we keep a backup so the equipment can be returned to its original state.</td></tr>
+        <tr><th scope="row">Confidentiality</th><td>We do not disclose our findings or any information about the customer or the manufacturer.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cta-box">
+    <div><h2>Have equipment you can't connect?</h2><p>Tell us what the equipment is and what state it is in, and we will review whether it can be connected.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Ask about your equipment</a></div>
+  </div>
+</div>

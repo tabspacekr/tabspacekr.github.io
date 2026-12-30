@@ -1,0 +1,49 @@
+<!--page {"key":"live-demo","title":"Live Demo","description":"A TabSpace IoT monitoring demo with charts of energy use, device status, temperature and humidity. It runs on generated sample data.","lead":"See what IoT monitoring looks like on screen. The charts run on sample data generated for this demo, not on measurements from a real site."}-->
+<div class="inner" id="LiveDemo">
+  <section class="sec" aria-label="Monitoring demo">
+    <div class="grid-demo">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Energy monitoring</h3><p><i class="uil uil-sync" aria-hidden="true"></i> Updating with sample data…</p></div>
+          <div class="tags"><span class="live">DEMO</span></div>
+        </div>
+        <div class="chart-box"><canvas id="energy-chart" role="img" aria-label="Line chart of power use and predicted use over time (sample data)"></canvas></div>
+        <div class="stat-row">
+          <div class="stat"><div class="k">Current use</div><div class="v" id="current-usage">18.5 kW</div></div>
+          <div class="stat"><div class="k">Predicted use</div><div class="v" id="predicted-usage">20.2 kW</div></div>
+          <div class="stat"><div class="k">Savings rate</div><div class="v" id="savings-rate">-12%</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><h3>Device status</h3></div></div>
+        <div class="chart-box sm"><canvas id="device-status-chart" role="img" aria-label="Doughnut chart of normal, warning and offline devices (sample data)"></canvas></div>
+        <ul class="stat-list">
+          <li><span>All devices</span><b id="total-devices">243</b></li>
+          <li><span>Normal</span><b id="devices-online">225</b></li>
+          <li><span>Warning</span><b id="devices-warning">9</b></li>
+          <li><span>Offline</span><b id="devices-offline">9</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:24px">
+      <div class="panel-head">
+        <div><h3>Environment monitoring</h3><p>Temperature and humidity over time (sample data)</p></div>
+        <button class="btn sm" type="button" onclick="startEnvironmentUpdates()">Start updating</button>
+      </div>
+      <div class="chart-box"><canvas id="environment-chart" role="img" aria-label="Line chart of temperature and humidity over time (sample data)"></canvas></div>
+      <div class="stat-row c4">
+        <div class="stat"><div class="k">Average temperature</div><div class="v">22.4°C</div></div>
+        <div class="stat"><div class="k">Average humidity</div><div class="v">58.2%</div></div>
+        <div class="stat"><div class="k">Air quality index</div><div class="v">Good</div></div>
+        <div class="stat"><div class="k">CO2 level</div><div class="v">425 ppm</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-box">
+    <div><h2>Put this technology to work in your business</h2><p>Run your operations more efficiently with real-time monitoring and AI-based analysis.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Talk to us</a></div>
+  </div>
+</div>

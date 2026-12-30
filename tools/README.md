@@ -5,16 +5,18 @@
 
 ```
 _src/pages/    페이지 본문. 첫 줄 <!--page {"key","title","description","lead"}--> 가 제목·설명·메뉴 위치를 정한다
+_src/en/       영어판 원고: pages/ · areas.json · projects.json · blog.json (빌드하면 en/ 아래에 같은 이름의 페이지가 나온다)
 _src/css/      site.css (디자인 토큰 + 컴포넌트, 라이트/다크)
 _src/js/       shell(메뉴·테마) → filters → 차트 → 챗봇 → 에너지 → 이메일 확인 → home-init 순서로 합쳐진다
 _src/fonts/    Unicons-home.woff2 (에너지 데모 아이콘 서브셋, 빌드 때 CSS 에 인라인)
-tools/build/pages.mjs  메뉴 정의(GROUPS), 공용 머리·메뉴·푸터, SEO 태그, data/*.json 목록 미리 그리기
+tools/build/i18n.mjs   언어별 공용 문구(메뉴·푸터·카드)
+tools/build/pages.mjs  메뉴 정의(GROUP_KEYS), 공용 머리·메뉴·푸터, SEO 태그, data/*.json 목록 미리 그리기
 assets/fonts/atoz/     에이투지체 400·700 서브셋(KS X 1001 2,350자 + 라틴). OFL 1.1
 assets/dist/   빌드 결과물 site.<해시>.css, site.<해시>.js
 ```
 
-- 메뉴를 바꾸려면 `tools/build/pages.mjs` 의 `GROUPS` 를 고치고, 페이지는 `_src/pages/<key>.html` 을 추가한다.
-- 프로젝트·인사이트 목록은 `data/projects.json`, `data/blog.json` 을 고친 뒤 빌드하면 페이지에 다시 그려진다.
+- 메뉴를 바꾸려면 `tools/build/pages.mjs` 의 `GROUP_KEYS` 와 `i18n.mjs` 의 메뉴 이름을 고치고, 페이지는 `_src/pages/<key>.html` 과 `_src/en/pages/<key>.html` 을 함께 추가한다. 한쪽 언어만 있으면 빌드가 멈춘다.
+- 프로젝트·인사이트 목록은 `data/projects.json`, `data/blog.json` 을 고친 뒤 빌드하면 페이지에 다시 그려진다. 항목을 더하면 `_src/en/` 의 같은 이름 파일에도 그 id 의 영문을 넣는다.
 - GitHub Pages 는 정적 파일만 내보내므로 공용 머리·푸터가 각 페이지에 미리 들어간다. 생성 HTML 에는 Jekyll 머리말이 없어 그대로 복사된다.
 - 예전 원페이지 주소(`/#Projects` 등)는 `index.html` 의 작은 스크립트가 새 페이지로 옮긴다.
 
@@ -35,7 +37,7 @@ npm ci                     # Node 22
 npm run build
 # 3) 확인
 npm run serve &            # https://127.0.0.1:8443 (GitHub Pages 흉내: HTTP/2, gzip, max-age=600)
-npm run regress            # 기능 회귀 검사 (모바일·데스크톱)
+npm run regress            # 기능 회귀 검사 (두 언어 × 모바일·데스크톱). node perf/regress.js <주소> en 처럼 한 언어만 돌릴 수도 있다
 # 4) 루트 *.html, sitemap.xml, assets/dist 의 새 파일, _src 변경을 함께 커밋
 ```
 

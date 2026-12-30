@@ -1,0 +1,275 @@
+{
+ "categories": {
+  "ai": "AI & Machine Learning",
+  "iot": "IoT Technology",
+  "automation": "Automation & Efficiency",
+  "security": "Security & Networks",
+  "trend": "Industry Trends"
+ },
+ "posts": {
+  "blog-2026-022": {
+   "title": "Equipment moves the moment an earthquake alert arrives: demonstrating automatic AIoT control linked to KMA",
+   "excerpt": "When an alert arrives from KMA (Korea Meteorological Administration), the system estimates the expected seismic intensity at the site, then follows preset rules to shut off gas, open entrance doors and guide people out, all automatically. We are validating this earthquake AIoT control in a government demonstration project. This article explains the safety design, which allows actions that are hard to undo only after the measured seismic intensity has been checked.",
+   "author": "TabSpace Engineering",
+   "tags": [
+    "Smart city",
+    "Earthquake",
+    "Automatic control",
+    "KMA"
+   ],
+   "readTime": "7 min"
+  },
+  "blog-2026-023": {
+   "title": "Bringing undocumented equipment into IoT: connecting legacy devices through protocol analysis",
+   "excerpt": "Door locks, sensors and HVAC equipment with no manufacturer documentation or public API can still be connected to an IoT platform once you analyze how they communicate. We lay out the steps, from observing the traffic and working out frame structure and checksums to reproducing it in a test environment and verifying with an emulator, along with the safety and legal points to watch.",
+   "author": "TabSpace Development",
+   "tags": [
+    "Legacy integration",
+    "Protocol analysis",
+    "Reverse engineering",
+    "Equipment automation"
+   ],
+   "readTime": "8 min"
+  },
+  "blog-2026-021": {
+   "title": "Agentic AI and the era of self-running IoT systems",
+   "excerpt": "AI agents built on LLMs can now automate decisions and actions across IoT operations. We look at real deployments of agentic AI that handles everything from real-time monitoring to incident response and optimization, and at how to build it.",
+   "author": "TabSpace AI",
+   "tags": [
+    "AI agents",
+    "Autonomous operations",
+    "LLM",
+    "AIOps"
+   ],
+   "readTime": "8 min"
+  },
+  "blog-2026-020": {
+   "title": "Edge IoT evolves with on-device LLMs",
+   "excerpt": "Running small language models (SLMs) on low-power edge devices is now a reality. We look at the latest on-device AI technology and where it is being used to rely less on the cloud and deliver intelligent services without the lag.",
+   "author": "TabSpace Engineering",
+   "tags": [
+    "Edge AI",
+    "On-device LLM",
+    "SLM",
+    "Edge computing"
+   ],
+   "readTime": "7 min"
+  },
+  "blog-2025-019": {
+   "title": "Matter 1.4 and the evolution of IoT interoperability",
+   "excerpt": "Matter 1.4 extends support to energy management, solar power and battery storage, and is becoming a new benchmark for smart buildings. We review where the Matter ecosystem, which ties together devices from different makers, stands today and where it is heading.",
+   "author": "TabSpace Solutions",
+   "tags": [
+    "Matter",
+    "Thread",
+    "Interoperability",
+    "IoT standards"
+   ],
+   "readTime": "6 min"
+  },
+  "blog-2025-018": {
+   "title": "Redesigning unmanned store operations with generative AI",
+   "excerpt": "Vision LLMs combined with generative AI are changing how unmanned stores are run. We share a hands-on account of building AI-led store automation, from spotting unusual behavior in real time to answering customers automatically and forecasting demand.",
+   "author": "TabSpace AI",
+   "tags": [
+    "Generative AI",
+    "Unmanned stores",
+    "Operations automation",
+    "Vision AI"
+   ],
+   "readTime": "9 min"
+  },
+  "blog-2025-017": {
+   "title": "How digital twins are changing commercial facility operations",
+   "excerpt": "Digital twins, which combine live IoT data with 3D models, are becoming a new standard for running commercial facilities. We cover practical uses including energy simulation, space optimization and maintenance forecasting.",
+   "author": "TabSpace Solutions",
+   "tags": [
+    "Digital twin",
+    "Simulation",
+    "BIM",
+    "Facility operations"
+   ],
+   "readTime": "8 min"
+  },
+  "blog-2025-001": {
+   "title": "IoT in the age of AI: the future of smart building automation",
+   "excerpt": "A look at the next generation of building management systems that combine generative AI with IoT. From real-time energy optimization to predictive maintenance, we show how AI is changing the way commercial facilities are managed.",
+   "author": "TabSpace Engineering",
+   "tags": [
+    "AI",
+    "Smart buildings",
+    "Energy optimization",
+    "Predictive maintenance"
+   ],
+   "readTime": "5 min"
+  },
+  "blog-2024-002": {
+   "title": "IoT for unmanned stores: 2024 trends",
+   "excerpt": "We analyze the latest trends in the 2024 unmanned store market. Face recognition payment, AI inventory management, remote monitoring: real installations show where unmanned stores are now and where they are going.",
+   "author": "TabSpace Business",
+   "tags": [
+    "Unmanned stores",
+    "Retail tech",
+    "Self-checkout",
+    "Inventory management"
+   ],
+   "readTime": "7 min"
+  },
+  "blog-2024-003": {
+   "title": "Zero-trust networking: a new standard for IoT security",
+   "excerpt": "A case study in securing IoT devices with ZeroTier. See how a zero-trust architecture that combines the strengths of VPN and SD-WAN gives you an IoT network that is both secure and scalable.",
+   "author": "TabSpace Security",
+   "tags": [
+    "ZeroTier",
+    "IoT security",
+    "Zero trust",
+    "Network security"
+   ],
+   "readTime": "6 min"
+  },
+  "blog-2024-004": {
+   "title": "Building commercial facility automation on Home Assistant",
+   "excerpt": "We share our experience automating large commercial facilities with Home Assistant, the open-source IoT platform, including practical lessons on managing lighting, heating and cooling, and security in one system.",
+   "author": "TabSpace Development",
+   "tags": [
+    "Home Assistant",
+    "Automation",
+    "Open source",
+    "Commercial facilities"
+   ],
+   "readTime": "8 min"
+  },
+  "blog-2024-005": {
+   "title": "Real-time IoT monitoring with MQTT",
+   "excerpt": "How to build a real-time IoT device monitoring system on MQTT, the lightweight messaging protocol. We go into detail, from understanding the pub/sub pattern to working implementation examples.",
+   "author": "TabSpace Engineering",
+   "tags": [
+    "MQTT",
+    "Real-time monitoring",
+    "IoT protocols",
+    "Messaging"
+   ],
+   "readTime": "10 min"
+  },
+  "blog-2024-006": {
+   "title": "Improving customer experience with AI chatbots",
+   "excerpt": "How AI chatbots can improve the customer experience in unmanned stores and commercial facilities. We share examples of intelligent customer support systems built with natural language processing and machine learning.",
+   "author": "TabSpace AI",
+   "tags": [
+    "AI chatbot",
+    "Customer experience",
+    "Natural language processing",
+    "Machine learning"
+   ],
+   "readTime": "6 min"
+  },
+  "blog-2024-007": {
+   "title": "Using smart sensors to improve energy efficiency",
+   "excerpt": "How to optimize energy use in commercial facilities with temperature, humidity, light and CO2 sensors. We present a case where analysis of real data led to a 30% cut in energy costs.",
+   "author": "TabSpace Solutions",
+   "tags": [
+    "Smart sensors",
+    "Energy efficiency",
+    "Data analysis",
+    "Cost reduction"
+   ],
+   "readTime": "7 min"
+  },
+  "blog-2024-008": {
+   "title": "Developing a custom IoT device on the ESP32",
+   "excerpt": "We share how we developed a low-power wireless IoT device on the ESP32 SoC. From hardware design to customizing the Tasmota firmware, we go through the practical know-how in detail.",
+   "author": "TabSpace Hardware",
+   "tags": [
+    "ESP32",
+    "Tasmota",
+    "Hardware development",
+    "Firmware"
+   ],
+   "readTime": "12 min"
+  },
+  "blog-2024-009": {
+   "title": "Predicting device failure patterns with machine learning",
+   "excerpt": "Building a system that applies machine learning to IoT sensor data to predict failures before they happen. We walk through a real implementation of predictive maintenance using anomaly detection algorithms and time-series analysis.",
+   "author": "TabSpace AI",
+   "tags": [
+    "Machine learning",
+    "Predictive maintenance",
+    "Anomaly detection",
+    "Time-series analysis"
+   ],
+   "readTime": "9 min"
+  },
+  "blog-2024-010": {
+   "title": "Automating facility management work with RPA",
+   "excerpt": "We share how robotic process automation (RPA) took over repetitive facility management work. The scenarios can be put to use right away: organizing entry and exit records, generating energy reports and managing maintenance schedules.",
+   "author": "TabSpace Automation",
+   "tags": [
+    "RPA",
+    "Work automation",
+    "Facility management",
+    "Efficiency"
+   ],
+   "readTime": "7 min"
+  },
+  "blog-2024-011": {
+   "title": "A guide to building a smart access control system",
+   "excerpt": "How to build an integrated access control system using RFID, NFC and face recognition. We explain it step by step, from choosing hardware to integrating software and configuring security.",
+   "author": "TabSpace Solutions",
+   "tags": [
+    "Access control",
+    "RFID",
+    "Face recognition",
+    "Integrated systems"
+   ],
+   "readTime": "8 min"
+  },
+  "blog-2024-012": {
+   "title": "VPN vs. SD-WAN: choosing a network for IoT",
+   "excerpt": "A comparison of the pros and cons of VPN and SD-WAN for connecting IoT devices at remote sites. We look at each in terms of cost, performance and ease of management, and offer a guide to choosing the right one for your situation.",
+   "author": "TabSpace Network",
+   "tags": [
+    "VPN",
+    "SD-WAN",
+    "Network security",
+    "Remote management"
+   ],
+   "readTime": "10 min"
+  },
+  "blog-2024-013": {
+   "title": "A security guide to OTA firmware updates for IoT",
+   "excerpt": "The security threats facing over-the-air (OTA) firmware updates, and how to counter them. We explain in detail what a safe OTA update system needs, including encryption, signature verification and a rollback mechanism.",
+   "author": "TabSpace Security",
+   "tags": [
+    "OTA updates",
+    "Firmware security",
+    "Encryption",
+    "Device security"
+   ],
+   "readTime": "11 min"
+  },
+  "blog-2023-014": {
+   "title": "Smart city IoT market outlook for 2024",
+   "excerpt": "An analysis of how IoT is used in smart cities and the market outlook for 2024. We cover the main applications, including smart streetlights, intelligent transport systems and environmental monitoring, with success stories from Korea and abroad.",
+   "author": "TabSpace Research",
+   "tags": [
+    "Smart city",
+    "Market outlook",
+    "IoT use cases",
+    "Urban infrastructure"
+   ],
+   "readTime": "9 min"
+  },
+  "blog-2023-015": {
+   "title": "Retail tech innovation: where AI meets IoT",
+   "excerpt": "We explore the innovation AI and IoT are bringing to retail. Smart shelves, AI demand forecasting, self-checkout: we analyze the latest retail tech trends and how real stores are using them.",
+   "author": "TabSpace Business",
+   "tags": [
+    "Retail tech",
+    "AI",
+    "Unmanned stores",
+    "Retail innovation"
+   ],
+   "readTime": "8 min"
+  }
+ }
+}

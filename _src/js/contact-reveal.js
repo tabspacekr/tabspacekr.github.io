@@ -13,6 +13,11 @@
 (function () {
   'use strict';
 
+  var EN = document.documentElement.lang === 'en';
+  var COPY = EN ? 'Copy' : '복사';
+  var COPIED = EN ? 'Copied' : '복사됨';
+  var MANUAL = EN ? 'Please copy it manually' : '직접 복사해 주세요';
+
   var KEY = 'tabspace';
 
   function decode(encoded) {
@@ -28,18 +33,18 @@
     var copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'contact-reveal-copy';
-    copy.textContent = '복사';
+    copy.textContent = COPY;
 
     copy.addEventListener('click', function () {
       if (!navigator.clipboard) {
-        copy.textContent = '직접 복사해 주세요';
+        copy.textContent = MANUAL;
         return;
       }
       navigator.clipboard.writeText(address).then(function () {
-        copy.textContent = '복사됨';
-        setTimeout(function () { copy.textContent = '복사'; }, 2000);
+        copy.textContent = COPIED;
+        setTimeout(function () { copy.textContent = COPY; }, 2000);
       }, function () {
-        copy.textContent = '직접 복사해 주세요';
+        copy.textContent = MANUAL;
       });
     });
 

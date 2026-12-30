@@ -1,0 +1,43 @@
+<!--page {"key":"contact","title":"Contact","description":"Contact TabSpace about our solutions. 405, 18 Maebongsan-ro, Mapo-gu, Seoul. Main +82-507-1399-7864, office +82-70-7780-5577, sales +82-10-8178-7760.","lead":"Have a question? Here is how to reach us."}-->
+<div class="inner" id="Contact">
+  <section class="sec contact" aria-label="Contact details">
+    <figure class="contact-art">
+      <picture>
+        <source type="image/avif" srcset="./assets/img/illustrations/3d5-800.avif 1x, ./assets/img/illustrations/3d5-1600.avif 2x">
+        <source type="image/webp" srcset="./assets/img/illustrations/3d5-800.webp 1x, ./assets/img/illustrations/3d5-1600.webp 2x">
+        <img src="./assets/img/illustrations/3d5.png" width="800" height="924" alt="" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+    <ul class="contact-list">
+      <li>
+        <span class="ic">{{icon:pin}}</span>
+        <div><h3>Address</h3><address>405, 18 Maebongsan-ro, Mapo-gu, Seoul, Republic of Korea</address></div>
+      </li>
+      <li>
+        <span class="ic">{{icon:phone}}</span>
+        <div><h3>Phone</h3>
+          <p>Main: <a href="tel:050713997864">+82-507-1399-7864</a><br>
+          Office (daytime, KST): <a href="tel:07077805577">+82-70-7780-5577</a><br>
+          Sales (direct): <a href="tel:01081787760">+82-10-8178-7760</a></p>
+        </div>
+      </li>
+      <li>
+        <span class="ic">{{icon:mail}}</span>
+        <div><h3>Email</h3>
+          <p>Sales, technical questions and customer support</p>
+          <!--
+            The email address is never left in the source as plain text.
+            It is restored and shown only when the visitor presses the button. (_src/js/contact-reveal.js)
+            To change the address, replace only the data-contact value below.
+          -->
+          <div class="contact-reveal" data-contact="HARSS0YhFwQWEhISEwRNDgY=">
+            <button type="button" class="btn secondary sm contact-reveal-btn">Show email address</button>
+            <div class="contact-reveal-out" role="status" aria-live="polite" hidden></div>
+          </div>
+          <noscript><p>The email address cannot be shown because JavaScript is turned off. Please call <a href="tel:07077805577">+82-70-7780-5577</a>.</p></noscript>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <p class="notice">We refuse the unauthorized collection of email addresses published on this website. For details, see <a href="./email-policy.html">Email Collection Refusal</a>.</p>
+</div>

@@ -1,0 +1,93 @@
+<!--page {"key":"home","title":"Home","description":"TabSpace builds IoT automation for the AI era. See our next-generation IoT platform for unmanned stores, commercial facilities and smart buildings, and the projects we have completed.","changefreq":"weekly","keywords":"IoT, Internet of Things, AI, artificial intelligence, open source, Home Assistant, HomeAssistant, Tasmota, MQTT, unmanned store, commercial facilities, smart building, smart farm, data visualization, TabSpace"}-->
+<script>
+  // Old one-page section addresses (#Projects and so on) are sent to the matching page here, because GitHub Pages has no server redirects.
+  (function () {
+    var map = { BusinessAreas: 'business.html', AISolutions: 'solutions.html', LiveDemo: 'live-demo.html', Projects: 'projects.html', TechInsights: 'insights.html', Features: 'technology.html', Contact: 'contact.html' };
+    var to = map[location.hash.slice(1)];
+    if (to) location.replace('./' + to);
+  })();
+</script>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="inner">
+    <div>
+      <h1 id="heroTitle">IoT for the AI era</h1>
+      <p class="desc"><b>TabSpace</b> combines AI and IoT to deliver <b>next-generation automation</b> for <b>unmanned stores, commercial facilities and smart buildings</b>.</p>
+      <div class="cta">
+        <a class="btn accent" href="./projects.html">See our projects {{icon:arrow}}</a>
+        <a class="btn on-deep outline" href="./contact.html">Contact us</a>
+      </div>
+      <dl class="hero-stats">
+        <div class="hero-stat"><dt>Projects on this site</dt><dd>{{project-total}}</dd></div>
+        <div class="hero-stat"><dt>Experience</dt><dd>5+ years</dd></div>
+        <div class="hero-stat"><dt>Coworking offices</dt><dd>{{count:coworking}}</dd></div>
+        <div class="hero-stat"><dt>Sports facilities</dt><dd>{{count:sports}}</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <picture>
+        <source type="image/avif" srcset="./assets/img/illustrations/3d2-600.avif 600w, ./assets/img/illustrations/3d2-800.avif 800w, ./assets/img/illustrations/3d2-1200.avif 1200w" sizes="(min-width: 1024px) 520px, 300px">
+        <source type="image/webp" srcset="./assets/img/illustrations/3d2-600.webp 600w, ./assets/img/illustrations/3d2-800.webp 800w, ./assets/img/illustrations/3d2-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 300px">
+        <img src="./assets/img/illustrations/3d2.png" width="800" height="925" alt="3D illustration of a person floating between a light bulb and a laptop" fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="introTitle">
+  <div class="inner">
+    <h2 class="sec-title center" id="introTitle">Get to know TabSpace</h2>
+    <p class="sec-desc center">Read about our business areas and AI solutions, or try the live demo.</p>
+    <ul class="cards">
+      <li class="card link">
+        <span class="ic">{{icon:building}}</span>
+        <h3>Business areas</h3>
+        <p>We bring our IoT expertise to zero-energy buildings, smart homes and cities, smart farms, embedded systems and unmanned stores.</p>
+        <a class="btn-text more stretch" href="./business.html">Read more {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="ic">{{icon:chat}}</span>
+        <h3>AI solutions</h3>
+        <p>Smarter automation through AI chatbot support, predictive maintenance, intelligent energy management and business insight.</p>
+        <a class="btn-text more stretch" href="./solutions.html">Read more {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="ic">{{icon:pulse}}</span>
+        <h3>Live demo</h3>
+        <p>Try an IoT monitoring screen that charts energy use, device status, temperature and humidity. It runs on sample data.</p>
+        <a class="btn-text more stretch" href="./live-demo.html">Read more {{icon:arrow}}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="zone" aria-labelledby="quickTitle">
+  <div class="inner">
+    <h2 class="sec-title center" id="quickTitle">Quick links</h2>
+    <p class="sec-desc center">Go straight to what you need.</p>
+    <ul class="quick">
+      <li><a href="./about.html"><span class="ic">{{icon:badge}}</span>About us</a></li>
+      <li><a href="./technology.html"><span class="ic">{{icon:chip}}</span>Technology</a></li>
+      <li><a href="./projects.html"><span class="ic">{{icon:grid}}</span>Projects</a></li>
+      <li><a href="./insights.html"><span class="ic">{{icon:bulb}}</span>Insights</a></li>
+      <li><a href="./contact.html"><span class="ic">{{icon:mail}}</span>Contact</a></li>
+      <li><a href="https://blog.naver.com/tabspacekr" target="_blank" rel="noopener" title="Opens in a new window"><span class="ic">{{icon:book}}</span>Naver Blog (Korean)<span class="sr-only"> (new window)</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="zone" aria-label="What's new" style="padding-top:0">
+  <div class="inner boards">
+    <div class="board">
+      <div class="board-head"><h2>Recent projects</h2><a class="btn secondary sm" href="./projects.html">View all</a></div>
+      <ul>
+            {{recent-projects}}
+      </ul>
+    </div>
+    <div class="board">
+      <div class="board-head"><h2>Insights</h2><a class="btn secondary sm" href="./insights.html">View all</a></div>
+      <ul>
+            {{recent-posts}}
+      </ul>
+    </div>
+  </div>
+</section>

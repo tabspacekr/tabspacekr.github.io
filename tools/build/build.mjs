@@ -17,12 +17,12 @@ import crypto from 'node:crypto';
 import { PurgeCSS } from 'purgecss';
 import { transform as cssTransform } from 'lightningcss';
 import { transform as jsTransform } from 'esbuild';
-import { parsePage, renderPage, loadData, outName, ORIGIN, areaPages } from './pages.mjs';
+import { LANGS, STRINGS } from './i18n.mjs';
+import { useLang, alternates, parsePage, renderPage, loadData, outName, areaPages } from './pages.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const r = (...p) => path.join(ROOT, ...p);
 const DIST = r('assets', 'dist');
-const PAGES_DIR = r('_src', 'pages');
 const args = process.argv.slice(2);
 const CHECK = args.includes('--check');
 const PRUNE = args.includes('--prune');
@@ -50,11 +50,23 @@ const SAFELIST = {
 const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
 const read = (...p) => fs.readFileSync(r(...p), 'utf8');
 
-const data = loadData(ROOT);
 // _src/pages 의 손으로 쓴 페이지 + _src/areas.json 으로 만드는 사업 분야 하위 영역 페이지
-const pageSources = fs.readdirSync(PAGES_DIR).filter((f) => f.endsWith('.html')).sort()
-  .map((f) => parsePage(read('_src', 'pages', f), f))
-  .concat(areaPages(ROOT, data));
+// 영어는 _src/en/ 의 같은 이름 원고를 쓴다(404 는 GitHub Pages 가 루트 것만 쓰므로 없다)
+function loadLocale(lang) {
+  useLang(lang);
+  const dir = lang === 'ko' ? r('_src', 'pages') : r('_src', lang, 'pages');
+  const data = loadData(ROOT);
+  const sources = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort()
+    .map((f) => parsePage(fs.readFileSync(path.join(dir, f), 'utf8'), f))
+    .concat(areaPages(ROOT, data));
+  return { lang, data, sources };
+}
+const locales = LANGS.map(loadLocale);
+const [koKeys, ...otherKeys] = locales.map((l) => l.sources.map((p) => p.meta.key).filter((k) => k !== '404').sort());
+for (const keys of otherKeys) {
+  const diff = [...koKeys.filter((k) => !keys.includes(k)), ...keys.filter((k) => !koKeys.includes(k))];
+  if (diff.length) throw new Error(`두 언어의 페이지가 다르다: ${diff.join(', ')}`);
+}
 
 async function buildCss(htmlForPurge) {
   let css = CSS_SOURCES.map((f) => read('_src', 'css', f)).join('\n');
@@ -91,16 +103,21 @@ async function buildJs() {
 }
 
 function renderAll(refs) {
-  return pageSources.map((p) => ({ file: outName(p.meta.key), html: renderPage(p, refs, data), meta: p.meta }));
+  return locales.flatMap(({ lang, data, sources }) => {
+    useLang(lang);
+    return sources.map((p) => ({ file: STRINGS[lang].prefix + outName(p.meta.key), lang, html: renderPage(p, refs, data), meta: p.meta }));
+  });
 }
 
 function sitemap(pages) {
   const urls = pages.filter((p) => p.meta.key !== '404').map((p) => {
-    const loc = p.meta.key === 'home' ? `${ORIGIN}/` : `${ORIGIN}/${p.file}`;
+    const alts = alternates(p.meta.key);
+    const loc = alts.find((a) => a.lang === p.lang).url;
+    const links = alts.map((a) => `<xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.url}"/>`).join('');
     const pri = p.meta.key === 'home' ? '1.0' : '0.8';
-    return `  <url><loc>${loc}</loc><changefreq>${p.meta.changefreq || 'monthly'}</changefreq><priority>${pri}</priority></url>`;
+    return `  <url><loc>${loc}</loc>${links}<changefreq>${p.meta.changefreq || 'monthly'}</changefreq><priority>${pri}</priority></url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
 const draft = renderAll({ css: 'site.css', js: 'site.js' }).map((p) => p.html);
@@ -127,6 +144,7 @@ if (CHECK) {
 }
 
 fs.mkdirSync(DIST, { recursive: true });
+for (const l of LANGS) fs.mkdirSync(r(STRINGS[l].prefix), { recursive: true });
 for (const o of outputs) {
   fs.writeFileSync(o.file, o.buf);
   console.log(`${o.label.padEnd(40)} ${o.buf.length.toLocaleString()} B`);

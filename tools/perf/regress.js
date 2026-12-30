@@ -3,17 +3,22 @@
 const fs = require('fs');
 const path = require('path');
 const { launch, PROFILES } = require('./browser');
-const base = (process.argv[2] || 'https://127.0.0.1:8443/').replace(/\/?$/, '/');
+const origin = (process.argv[2] || 'https://127.0.0.1:8443/').replace(/\/?$/, '/');
 const ROOT = path.join(__dirname, '..', '..');
 const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'projects.json'), 'utf8')).projects;
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'blog.json'), 'utf8')).posts;
 const PAGES = ['index', 'about', 'technology', 'business', 'area-zeb', 'area-smart-city', 'area-smart-farm', 'area-embedded', 'area-unmanned', 'solutions', 'product-development', 'reverse-engineering', 'projects', 'live-demo', 'insights', 'contact', 'email-policy'];
 
-async function check(browser, profile) {
+// 언어마다 같은 검사를 돌린다. 영어 페이지는 en/ 아래에 같은 파일 이름으로 있다
+const LANGS = { ko: '', en: 'en/' };
+
+async function check(browser, profile, lang) {
+  const base = origin + LANGS[lang];
   const out = [];
-  const ok = (name, pass, detail = '') => out.push({ profile, name, pass: !!pass, detail });
+  const ok = (name, pass, detail = '') => out.push({ profile: `${lang} ${profile}`, name, pass: !!pass, detail });
   const ctx = await browser.newContext(PROFILES[profile]);
   await ctx.route(/google-analytics\.com\/g\/collect/, r => r.abort());
+  if (process.env.OFFLINE) await ctx.route(u => u.hostname !== '127.0.0.1', r => r.fulfill({ status: 200, body: '' }));
   const errors = [], bad = [], uniconsReqs = [];
   const watch = (page) => {
     page.on('request', r => { if (/Unicons\.woff2?$/.test(r.url())) uniconsReqs.push(r.url()); });
@@ -46,6 +51,24 @@ async function check(browser, profile) {
     ok(`${name}: 제목 표시`, await visible('main h1'));
     ok(`${name}: 가로 넘침 없음`, layoutOk);
     ok(`${name}: 공용 머리·푸터`, await page.evaluate(() => !!document.querySelector('.site-header .gnb-bar') && !!document.querySelector('.site-footer .email-collect-refusal')));
+    ok(`${name}: 언어 표시·전환`, await page.evaluate(([l, n]) => {
+      const [ko, en] = document.querySelectorAll('.lang-switch a');
+      const box = document.querySelector('.topline .inner').getBoundingClientRect();
+      return document.documentElement.lang === l && !!en && [ko, en].every(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.left >= box.left && b.right <= box.right; })
+        && ko.pathname.endsWith(`/${n}.html`) && !ko.pathname.includes('/en/') && en.pathname.endsWith(`/en/${n}.html`)
+        && (l === 'en' ? en : ko).hasAttribute('aria-current') && !(l === 'en' ? ko : en).hasAttribute('aria-current')
+        && document.querySelectorAll('link[rel="alternate"][hreflang]').length === 3;
+    }, [lang, name]));
+    if (lang === 'en') {
+      const left = await page.evaluate(() => {
+        const c = document.body.cloneNode(true);
+        c.querySelectorAll('script, style, [lang="ko"]').forEach(e => e.remove());
+        const attrs = [...c.querySelectorAll('*')].flatMap(e => ['alt', 'title', 'aria-label', 'placeholder'].map(a => e.getAttribute(a) || ''));
+        const pseudo = [...document.querySelectorAll('body *')].flatMap(e => ['::before', '::after'].map(x => getComputedStyle(e, x).content));   // CSS 가 넣는 글자
+        return (document.title + c.textContent + attrs.join(' ') + pseudo.join(' ')).match(/[가-힣]+/g) || [];
+      });
+      ok(`${name}: 번역 안 된 한글 없음`, left.length === 0, left.slice(0, 5).join(' '));
+    }
     if (name !== 'index') ok(`${name}: 현재 메뉴 표시`, await page.evaluate(n => !!document.querySelector(`.allmenu a[aria-current="page"][href="./${n}.html"]`), name));
   }
   ok('에이투지체 로드', await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(f => f.family.replace(/"/g, '') === 'ATOZ' && f.status === 'loaded'); }));
@@ -90,19 +113,29 @@ async function check(browser, profile) {
   await open('solutions');
   await page.locator('#chatbot-demo-messages').scrollIntoViewIfNeeded();
   await page.waitForTimeout(3000);
-  ok('챗봇 데모 메시지', await page.evaluate(() => document.querySelector('#chatbot-demo-messages').children.length > 0));
+  ok('챗봇 데모 메시지', await page.evaluate(l => { const e = document.querySelector('#chatbot-demo-messages'); return e.children.length > 0 && (l === 'ko' || !/[가-힣]/.test(e.textContent)); }, lang));
   await page.locator('.energy-feature-list').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
   ok('에너지 항목 하이라이트', await page.evaluate(() => !!document.querySelector('.energy-feature-list li.highlight')));
-  await page.locator('#project-stats-chart').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(2000);
-  ok('비즈니스 인사이트 차트', await page.evaluate(() => !!(window.Chart && Chart.getChart(document.getElementById('project-stats-chart')))));
+  if (lang === 'ko') {
+    await page.locator('#project-stats-chart').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(2000);
+    ok('비즈니스 인사이트 차트', await page.evaluate(() => !!(window.Chart && Chart.getChart(document.getElementById('project-stats-chart')))));
+  } else {
+    // 영어판은 연도별 차트 대신 분류별 구축 사례 수를 보여 준다
+    ok('분류별 구축 사례 수', await page.evaluate(() => !document.getElementById('project-stats-chart')));
+  }
 
   // 7) 라이브 데모: 차트 3개 + 테마 전환 후 다시 칠하기
   await open('live-demo');
   await scrollThrough();
   await page.waitForTimeout(2000);
   const charts = await page.evaluate(() => ['energy-chart', 'device-status-chart', 'environment-chart'].filter(id => window.Chart && Chart.getChart(document.getElementById(id))).length);
+  if (lang === 'en') {
+    ok('차트·갱신 문구에 한글 없음', await page.evaluate(() => { return !/[가-힣]/.test(JSON.stringify(['energy-chart', 'device-status-chart', 'environment-chart'].map(id => { const d = Chart.getChart(document.getElementById(id)).data; return [d.labels, d.datasets.map(x => x.label)]; }))); }));
+  }
+  await page.waitForTimeout(5500);
+  ok('에너지 차트 자동 갱신(두 계열 길이 같음)', await page.evaluate(() => { const c = Chart.getChart(document.getElementById('energy-chart')).data; return c.datasets.every(d => d.data.length === c.labels.length); }));
   ok('라이브 차트 3개 생성', charts === 3, `${charts}/3`);
   await page.click('[data-theme-set="dark"]');
   await page.waitForTimeout(300);
@@ -138,8 +171,8 @@ async function check(browser, profile) {
 
   // 11) 404 는 깊은 경로에서도 스타일을 받는다(<base href="/">)
   // (로컬 서버는 GitHub Pages 처럼 없는 주소에 404.html 을 내주지 않으므로 파일을 직접 연다)
-  await open('404');
-  ok('404 페이지 스타일', await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('ATOZ') && !!document.querySelector('base[href="/"]')));
+  if (lang === 'ko') await open('404');
+  if (lang === 'ko') ok('404 페이지 스타일', await page.evaluate(() => getComputedStyle(document.body).fontFamily.includes('ATOZ') && !!document.querySelector('base[href="/"]')));
 
   ok('원본 Unicons.woff2 요청 없음(인라인 서브셋 사용)', uniconsReqs.length === 0, uniconsReqs.join(' | '));
   ok('페이지 오류 없음', errors.length === 0, errors.join(' | '));
@@ -150,7 +183,8 @@ async function check(browser, profile) {
 
 (async () => {
   const browser = await launch();
-  const results = [...await check(browser, 'mobile'), ...await check(browser, 'desktop')];
+  const results = [];
+  for (const lang of process.argv[3] ? [process.argv[3]] : Object.keys(LANGS)) for (const profile of ['mobile', 'desktop']) results.push(...await check(browser, profile, lang));
   await browser.close();
   for (const r of results) console.log(`${r.pass ? 'PASS' : 'FAIL'} [${r.profile}] ${r.name}${r.detail ? ' — ' + r.detail : ''}`);
   const failed = results.filter(r => !r.pass).length;

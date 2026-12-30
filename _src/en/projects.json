@@ -1,0 +1,397 @@
+{
+ "categories": {
+  "coworking": "Coworking",
+  "living": "Living",
+  "sports": "Sports",
+  "unmanned": "Unmanned stores",
+  "commercial": "Commercial",
+  "hybrid": "Hybrid stores"
+ },
+ "projects": {
+  "coworking-fastfive-16": {
+   "title": "[FASTFIVE] Ilsan KINTEX",
+   "location": "Goyang, Gyeonggi",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-06": {
+   "title": "[FASTFIVE] Seongsu Yeonmujang",
+   "location": "Seongdong, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-14": {
+   "title": "[FASTFIVE] Gangnam-gu Office 2",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-15": {
+   "title": "[FASTFIVE] Hongdae 2",
+   "location": "Mapo, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-01": {
+   "title": "[FASTFIVE] Icon Samsung Commons",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-02": {
+   "title": "[FASTFIVE] Magongnaru 1",
+   "location": "Gangseo, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-03": {
+   "title": "[FASTFIVE] Ttukseom 1",
+   "location": "Seongdong, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-04": {
+   "title": "[FASTFIVE] Sinsa 2",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-05": {
+   "title": "[FASTFIVE] Seocho 3",
+   "location": "Seocho, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-07": {
+   "title": "[FASTFIVE] Sinnonhyeon 1",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-08": {
+   "title": "[FASTFIVE] Gangnam 5",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-09": {
+   "title": "[FASTFIVE] Guro 1",
+   "location": "Guro, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-10": {
+   "title": "[FASTFIVE] Seolleung Central",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-11": {
+   "title": "[FASTFIVE] Seoul Station",
+   "location": "Yongsan, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-12": {
+   "title": "[FASTFIVE] Samsung-dong 1",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "coworking-fastfive-13": {
+   "title": "[FASTFIVE] Samsung-dong 3",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Coworking office"
+  },
+  "living-episode-01": {
+   "title": "[Episode CONVENI] Gasan",
+   "location": "Geumcheon, Seoul",
+   "subCategory": "Living"
+  },
+  "living-episode-02": {
+   "title": "[Episode CONVENI] Seonjeongneung",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Living"
+  },
+  "living-episode-03": {
+   "title": "[Episode CONVENI] Sindang",
+   "location": "Jung-gu, Seoul",
+   "subCategory": "Living"
+  },
+  "living-episode-04": {
+   "title": "[Episode CONVENI] Hongdae",
+   "location": "Mapo, Seoul",
+   "subCategory": "Living"
+  },
+  "sports-gym-01": {
+   "title": "Uri Dongne Fitness",
+   "location": "Sejong",
+   "subCategory": "Gym"
+  },
+  "sports-gym-02": {
+   "title": "BeMove Gym",
+   "location": "Nam-gu, Ulsan",
+   "subCategory": "Gym"
+  },
+  "sports-gym-03": {
+   "title": "Undongga GYM Byeollae",
+   "location": "Namyangju, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-04": {
+   "title": "Let's Fit Gasan",
+   "location": "Geumcheon, Seoul",
+   "subCategory": "Gym"
+  },
+  "sports-gym-05": {
+   "title": "Brics Gym Yeokbuk",
+   "location": "Yongin, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-06": {
+   "title": "The Maker Gym Anyang",
+   "location": "Anyang, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-07": {
+   "title": "High-End Gym",
+   "location": "Dobong, Seoul",
+   "subCategory": "Gym"
+  },
+  "sports-gym-08": {
+   "title": "Brics Gym Osan",
+   "location": "Osan, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-09": {
+   "title": "Iron Fit Gym",
+   "location": "Iksan, Jeonbuk",
+   "subCategory": "Gym"
+  },
+  "sports-gym-10": {
+   "title": "Stable Gym",
+   "location": "Yeongdeungpo, Seoul",
+   "subCategory": "Gym"
+  },
+  "sports-gym-11": {
+   "title": "Undongga GYM Dongducheon",
+   "location": "Dongducheon, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-12": {
+   "title": "O Gym",
+   "location": "Wonju, Gangwon",
+   "subCategory": "Gym"
+  },
+  "sports-gym-13": {
+   "title": "DM Fitness",
+   "location": "Donghae, Gangwon",
+   "subCategory": "Gym"
+  },
+  "sports-gym-14": {
+   "title": "2X Fitness Ansan",
+   "location": "Ansan, Gyeonggi",
+   "subCategory": "Gym"
+  },
+  "sports-gym-15": {
+   "title": "Ned Gym Daejeon",
+   "location": "Daejeon",
+   "subCategory": "Gym"
+  },
+  "sports-gym-16": {
+   "title": "Andong Health No. 1",
+   "location": "Andong, Gyeongbuk",
+   "subCategory": "Gym"
+  },
+  "sports-gym-17": {
+   "title": "Recare Gym",
+   "location": "Dobong, Seoul",
+   "subCategory": "Gym"
+  },
+  "sports-gym-18": {
+   "title": "Redmine Gym",
+   "location": "",
+   "subCategory": "Gym"
+  },
+  "sports-gym-19": {
+   "title": "Andong Health No. 3",
+   "location": "Andong, Gyeongbuk",
+   "subCategory": "Gym"
+  },
+  "sports-tennis-01": {
+   "title": "Gimpo Tennis Arena",
+   "location": "Gimpo, Gyeonggi",
+   "subCategory": "Indoor tennis court"
+  },
+  "unmanned-2024-001": {
+   "title": "Gumeonggage Ajeossi Haeundae",
+   "location": "Busan",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2024-002": {
+   "title": "Good Vibes Only",
+   "location": "Mapo, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2024-003": {
+   "title": "Vintageyo No. 2",
+   "location": "Gongju",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2024-004": {
+   "title": "Kijageun Kkoma",
+   "location": "Ansan",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-001": {
+   "title": "Uncle's Icecream Madeokeul",
+   "location": "Mapo, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-002": {
+   "title": "Vintage Shop No. 3",
+   "location": "Nonsan, Chungnam",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-003": {
+   "title": "Gumeonggage Ajeossi Yongin",
+   "location": "Yongin, Gyeonggi",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-004": {
+   "title": "Uncle's Icecream Komkom Arcade",
+   "location": "Hanam, Gyeonggi",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-005": {
+   "title": "Nabiola",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-006": {
+   "title": "Gumeonggage Ajeossi Seosan Yecheon",
+   "location": "Seosan",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-007": {
+   "title": "Momo Ramyeon",
+   "location": "Dongtan",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-008": {
+   "title": "Uncle's Icecream Yedang Village",
+   "location": "Dongtan",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2023-009": {
+   "title": "Brand Vintage Shop",
+   "location": "Nonsan",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2023-001": {
+   "title": "Raemian Dogok County fitness center",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Commercial (fitness)"
+  },
+  "unmanned-2022-001": {
+   "title": "Jian S&D showroom",
+   "location": "Cheongju",
+   "subCategory": "Unmanned store"
+  },
+  "hybrid-2022-001": {
+   "title": "Chakan Flower Shop",
+   "location": "Misa, Hanam",
+   "subCategory": "Hybrid store (staffed and unmanned)"
+  },
+  "unmanned-2022-002": {
+   "title": "Vintageyo unmanned secondhand clothing store",
+   "location": "Sejong",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-003": {
+   "title": "Wash Pang Pang Uijeongbu Millak",
+   "location": "Uijeongbu",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-004": {
+   "title": "Nunchi Boji Malgae",
+   "location": "Gangdong, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-005": {
+   "title": "24-hour unmanned vintage shop",
+   "location": "Bucheon",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2022-001": {
+   "title": "Baeumjari meeting space",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Commercial (space rental)"
+  },
+  "unmanned-2022-006": {
+   "title": "Amudo Eopgae Singa",
+   "location": "Gwangju",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2022-002": {
+   "title": "Innovation Academy",
+   "location": "Gangnam, Seoul",
+   "subCategory": "Commercial (classroom training)"
+  },
+  "unmanned-2022-007": {
+   "title": "D&D COMPANY IC CAFE",
+   "location": "Daegu",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-008": {
+   "title": "TOT vintage",
+   "location": "Yangcheon, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2022-003": {
+   "title": "Central City Hotel",
+   "location": "Jeju",
+   "subCategory": "Commercial (hotel)"
+  },
+  "commercial-2022-004": {
+   "title": "Architectural design office A",
+   "location": "Mapo, Seoul",
+   "subCategory": "Commercial (office)"
+  },
+  "commercial-2022-005": {
+   "title": "Nature Housing",
+   "location": "Namyangju, Gyeonggi",
+   "subCategory": "Commercial (office)"
+  },
+  "unmanned-2022-009": {
+   "title": "Amudo Eopgae Sanggye",
+   "location": "Nowon, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2022-006": {
+   "title": "Weather Business Growth Support Center",
+   "location": "Seodaemun, Seoul",
+   "subCategory": "Commercial (office)"
+  },
+  "commercial-2022-007": {
+   "title": "Wise Premium Study",
+   "location": "Cheongna, Incheon",
+   "subCategory": "Commercial (study cafe)"
+  },
+  "commercial-2022-008": {
+   "title": "Wise Business Center",
+   "location": "Cheongna, Incheon",
+   "subCategory": "Commercial (coworking office)"
+  },
+  "unmanned-2022-010": {
+   "title": "Wash One Sky Hand Car Wash",
+   "location": "Anseong, Gyeonggi",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-011": {
+   "title": "Harry Photo Hongdae",
+   "location": "Mapo, Seoul",
+   "subCategory": "Unmanned store"
+  },
+  "commercial-2022-009": {
+   "title": "Mokgeumto Architecture Office",
+   "location": "Seongnam, Gyeonggi",
+   "subCategory": "Commercial (office)"
+  },
+  "unmanned-2022-012": {
+   "title": "Amudo Eopgae Wirye",
+   "location": "Seongnam, Gyeonggi",
+   "subCategory": "Unmanned store"
+  },
+  "unmanned-2022-013": {
+   "title": "Baba's Coffee Cheongju Mochung",
+   "location": "Cheongju",
+   "subCategory": "Unmanned store"
+  }
+ }
+}

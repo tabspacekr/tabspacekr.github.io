@@ -1,0 +1,555 @@
+{
+ "areas": [
+  {
+   "key": "area-zeb",
+   "menu": "Zero-Energy Buildings",
+   "icon": "./assets/img/buildings.png",
+   "description": "IoT and energy management for zero-energy buildings: energy use metered in real time, with lighting, HVAC and ventilation controlled automatically to match occupancy and schedules.",
+   "lead": "See the energy your building uses in real time, and cut waste by automatically turning down lighting, HVAC and ventilation where no one is around.",
+   "intro": [
+    "Insulation and renewables alone don't make a zero-energy building. To hold its target performance in day-to-day operation, it needs a management system that meters energy and turns down equipment in spaces that aren't being used.",
+    "TabSpace brings power and environmental sensors and equipment control together on one platform to show how energy flows through a building. Occupancy prediction and AI anomaly detection then find and cut the waste that operators tend to miss."
+   ],
+   "issues": [
+    [
+     "Heating, cooling and lights stay on in empty classrooms and offices",
+     "We predict occupancy from sensors and timetables, and empty spaces switch to energy saving automatically."
+    ],
+    [
+     "It's hard to tell where energy is being wasted",
+     "Real-time dashboards and reports show consumption by equipment and by space."
+    ],
+    [
+     "You learn about equipment trouble only after it breaks down",
+     "AI that has learned the normal pattern detects unusual behavior early and alerts you."
+    ],
+    [
+     "Solar and battery status have to be checked separately",
+     "See generation and remaining battery charge on one screen, with a forecast of the charge level."
+    ]
+   ],
+   "features": [
+    [
+     "pulse",
+     "Real-time energy metering",
+     "Power meters and current sensors collect consumption by equipment and by space in real time."
+    ],
+    [
+     "badge",
+     "Occupancy-based autonomous operation",
+     "HVAC and lighting switch on and off automatically, based on predicted occupancy and operating schedules."
+    ],
+    [
+     "grid",
+     "HVAC, lighting and ventilation together",
+     "Control equipment from different manufacturers on one screen."
+    ],
+    [
+     "shield",
+     "AI anomaly detection",
+     "Looks at temperature, humidity, CO2, occupancy and energy together to detect patterns that differ from normal."
+    ],
+    [
+     "bulb",
+     "Renewable energy monitoring",
+     "Tracks solar generation and remaining battery charge, and forecasts the charge level."
+    ],
+    [
+     "chart",
+     "Energy reports",
+     "Daily and monthly reports on consumption and the savings achieved."
+    ]
+   ],
+   "tech": [
+    [
+     "Metering",
+     "Power meters, current (CT) sensors, and temperature, humidity and CO2 sensors"
+    ],
+    [
+     "Control",
+     "Relays for HVAC units and lighting, integration with building automation controllers (DDC)"
+    ],
+    [
+     "Platform",
+     "Our own dashboard built on an open-source IoT platform, self-operated cloud"
+    ],
+    [
+     "AI",
+     "Unsupervised anomaly detection, autonomous operation based on occupancy prediction"
+    ]
+   ],
+   "related": [
+    [
+     "Autonomous energy operation for university classrooms",
+     "Learns from classroom sensors and timetables and automatically saves energy in empty rooms.",
+     "solutions.html#realTitle"
+    ],
+    [
+     "AI anomaly detection and cost analysis on our operations platform",
+     "Puts a cost figure on the effect of early AI detection and automatic control.",
+     "solutions.html#realTitle"
+    ],
+    [
+     "Live Demo",
+     "See how energy and environmental data look on live charts, using sample data generated for the demo.",
+     "live-demo.html"
+    ]
+   ],
+   "projectCategories": []
+  },
+  {
+   "key": "area-smart-city",
+   "menu": "Smart Home & City",
+   "icon": "./assets/img/smarthome.png",
+   "description": "Smart home and smart city IoT that connects equipment in homes with apartment complex and city infrastructure, and controls it automatically in disasters such as earthquakes.",
+   "lead": "We connect the equipment in homes and across apartment complexes, so that in a disaster it acts before people have time to respond.",
+   "intro": [
+    "Apartment buildings contain a mix of equipment from different manufacturers: wall pads (the in-home control panels), door locks, lighting, gas shutoff valves. When none of it is connected, it's hard to manage and impossible to respond quickly in a disaster.",
+    "TabSpace ties this equipment together with a home hub and a monitoring platform. We are carrying out a smart city demonstration project that links to earthquake alerts from KMA (Korea Meteorological Administration) and automatically performs safety actions such as shutting off gas and opening entrance doors."
+   ],
+   "issues": [
+    [
+     "Each manufacturer's equipment runs separately",
+     "We analyze how each system communicates, connect it through a hub and manage everything on one screen."
+    ],
+    [
+     "An earthquake leaves people too little time to respond",
+     "As soon as a KMA alert arrives, equipment is controlled automatically according to seismic intensity thresholds."
+    ],
+    [
+     "The wrong automatic action could be the greater danger",
+     "We design actions that are hard to undo to run only after the instrument-measured seismic intensity has been checked."
+    ],
+    [
+     "Residents and managers need different screens",
+     "We provide a web monitoring console for managers together with an app for residents."
+    ]
+   ],
+   "features": [
+    [
+     "shield",
+     "Automatic control in disasters",
+     "Receives earthquake alerts and carries out safety actions such as shutting off gas and opening entrance doors."
+    ],
+    [
+     "home",
+     "Integrated control of home equipment",
+     "Connects lighting, heating and cooling, entry and other home equipment through one hub."
+    ],
+    [
+     "chip",
+     "Door lock module",
+     "We design our own short-range wireless module for the expansion slot on door locks."
+    ],
+    [
+     "server",
+     "Web monitoring and resident app",
+     "A monitoring screen for the apartment complex and an app for residents show equipment status and give evacuation guidance."
+    ],
+    [
+     "code",
+     "Communication analysis for building equipment",
+     "We analyze how wired equipment such as wall pads and elevators communicates, then integrate it."
+    ],
+    [
+     "wifi",
+     "Multi-protocol hub",
+     "One hub supports wired Ethernet, Wi-Fi, short-range wireless, low-power wireless mesh and long-range wireless."
+    ]
+   ],
+   "tech": [
+    [
+     "Hub",
+     "Our own hub board based on a low-power wireless MCU (circuit, PCB, firmware)"
+    ],
+    [
+     "Communications",
+     "Wired Ethernet, Wi-Fi, short-range wireless, low-power wireless mesh, long-range wireless, MQTT"
+    ],
+    [
+     "Platform",
+     "Web monitoring console, mobile app for residents and site staff, public data integration"
+    ],
+    [
+     "Safety design",
+     "Staged warnings; actions that are hard to undo run only after the measured seismic intensity is checked"
+    ]
+   ],
+   "related": [
+    [
+     "Earthquake-linked AIoT wireless hub",
+     "We developed the hub's circuit, PCB and firmware together with the web monitoring console and app.",
+     "product-development.html#caseTitle"
+    ],
+    [
+     "A compatible communication module for apartment door locks",
+     "We measured the door lock's expansion slot and designed a module to fit it.",
+     "reverse-engineering.html#caseTitle"
+    ],
+    [
+     "Insight: automatic control linked to earthquake alerts",
+     "The safety design behind our demonstration project.",
+     "insights.html#blog-2026-022"
+    ]
+   ],
+   "projectCategories": []
+  },
+  {
+   "key": "area-smart-farm",
+   "menu": "Smart Farming",
+   "icon": "./assets/img/smartfarm.png",
+   "description": "A platform for opening and closing greenhouse thermal curtains, shade screens and covers remotely and automating them by time, sunrise and sunset, and outdoor conditions, plus the IoT behind smart farming.",
+   "lead": "We build a smart farm control platform that lets growers open and close greenhouse equipment from a phone and have it move automatically with the time and the weather.",
+   "intro": [
+    "In greenhouse growing, small changes in temperature, humidity, light and water decide yield and quality. But no grower can stay in the greenhouse all day to open and close curtains and water the crop.",
+    "A smart farm takes on that work by measuring conditions with sensors and running vents, shading, irrigation and heating remotely and automatically. TabSpace built its own control platform for remote operation and automation of greenhouse equipment."
+   ],
+   "issues": [
+    [
+     "You have to go to the greenhouse to see how it's doing",
+     "Check conditions and equipment status on your phone, and operate the equipment remotely."
+    ],
+    [
+     "Curtains need opening and closing every sunrise and sunset",
+     "Thermal curtains and shade screens move automatically at sunrise, at sunset or at set times."
+    ],
+    [
+     "Sudden heat or cold catches you too late to react",
+     "The moment outdoor conditions cross a threshold, the action you have set runs."
+    ],
+    [
+     "Running communication cables across a large farm is difficult",
+     "We connect distant equipment over LTE and low-power long-range wireless."
+    ]
+   ],
+   "features": [
+    [
+     "pulse",
+     "Growing environment sensing",
+     "Measures and records temperature, humidity, CO2, light, soil moisture, EC and pH."
+    ],
+    [
+     "grid",
+     "Automatic vents, shading and thermal curtains",
+     "Side and roof vent motors, shade screens and thermal curtains move with temperature and solar radiation."
+    ],
+    [
+     "cloud",
+     "Automatic irrigation and nutrient supply",
+     "Waters according to soil moisture and a timetable, and adjusts the nutrient solution supply."
+    ],
+    [
+     "bulb",
+     "Heating, cooling and circulation fans",
+     "Runs heaters, circulation fans and grow lights according to environmental thresholds."
+    ],
+    [
+     "shield",
+     "Alerts and remote control",
+     "Alerts you when a reading goes out of range or equipment stops, so you can act right away from your phone."
+    ],
+    [
+     "chart",
+     "Data records and analysis",
+     "Use accumulated environmental data to refine your growing standards and compare one crop cycle with another."
+    ]
+   ],
+   "tech": [
+    [
+     "Sensors",
+     "Temperature, humidity, CO2, light (solar radiation), soil moisture, EC and pH sensors, weather observation data"
+    ],
+    [
+     "Actuators",
+     "Vent motors, shade screens and thermal curtains, irrigation valves and pumps, relays for heaters and circulation fans"
+    ],
+    [
+     "Communications",
+     "LTE, Wi-Fi, low-power long-range wireless, industrial wired communication (for nutrient mixers and similar equipment), MQTT"
+    ],
+    [
+     "Operation",
+     "Web dashboard (2D and 3D layouts), automation rules, PIN check, activity history"
+    ]
+   ],
+   "related": [
+    [
+     "Notes from a precision farming build",
+     "Read about the on-site work on our Naver blog (in Korean).",
+     "https://blog.naver.com/PostList.naver?blogId=tabspacekr&from=postList&categoryNo=21"
+    ],
+    [
+     "Embedded Systems",
+     "The hardware and firmware we use to control on-site equipment remotely.",
+     "area-embedded.html"
+    ],
+    [
+     "IoT Product Development",
+     "If your farm needs custom equipment, we develop all of it, from circuit to app.",
+     "product-development.html"
+    ]
+   ],
+   "projectCategories": [],
+   "issuesTitle": "Smart farming problems and how IoT solves them",
+   "featuresTitle": "IoT technology for smart farming",
+   "featuresDesc": "These are IoT technologies commonly used in greenhouse smart farms. We choose the ones you need to suit your site and existing equipment.",
+   "case": {
+    "title": "Project: remote control and automation platform for a greenhouse",
+    "desc": "We built a web platform that remotely controls and automates the thermal and shading equipment in a multi-span plastic greenhouse. The screenshots show the live system, captured while the equipment was offline, with the farm's name and address hidden.",
+    "points": [
+     [
+      "Remote opening and closing by percentage",
+      "Opens and closes 5 pieces of equipment remotely, each to a chosen opening percentage (%): 2 single-layer thermal curtains, 1 shade screen and 2 multi-layer side thermal covers."
+     ],
+     [
+      "On-site communications",
+      "Two LTE lines on site connect the equipment controllers, which communicate with the server over MQTT."
+     ],
+     [
+      "Farm layout dashboard",
+      "2D and 3D layouts show where each piece of equipment is and its status. Tap one to control it."
+     ],
+     [
+      "Three kinds of automation rules",
+      "Schedule actions by time and day of the week, by sunrise and sunset, or by outdoor conditions (the moment temperature, humidity or solar radiation crosses a threshold). Outdoor values come from KMA (Korea Meteorological Administration) current weather observations."
+     ],
+     [
+      "Safeguards",
+      "The master automation switch is off by default, and automation skips any equipment a person has operated for the next 30 minutes. Offline equipment is skipped and logged, and controlling equipment or changing rules requires a PIN."
+     ],
+     [
+      "Activity history",
+      "Search the history of commands, automation and device responses, and export it as CSV. Mobile screens and dark mode are supported."
+     ]
+    ],
+    "shots": [
+     [
+      "farm-2d",
+      1200,
+      "2D farm layout screen: cards for outdoor temperature, humidity and solar radiation, with equipment positions on the greenhouse plan",
+      "Farm layout — 2D",
+      "Check equipment positions and status on the plan"
+     ],
+     [
+      "farm-3d",
+      1200,
+      "3D farm layout screen: the greenhouse with its curtains and shade screen shown in three dimensions",
+      "Farm layout — 3D",
+      "View the greenhouse and equipment in three dimensions and control them"
+     ],
+     [
+      "farm-automation",
+      1200,
+      "Automation screen: the master automation switch and notes on the safety rules for outdoor-condition and sunrise/sunset rules",
+      "Automation settings",
+      "Rules by time, sunrise/sunset and outdoor conditions, with safeguards"
+     ],
+     [
+      "farm-mobile",
+      780,
+      "Mobile dashboard screen: cards for outdoor temperature, humidity, solar radiation and equipment connection status",
+      "Mobile dashboard",
+      "Check and control the same screens from a phone"
+     ]
+    ]
+   }
+  },
+  {
+   "key": "area-embedded",
+   "menu": "Embedded Systems",
+   "icon": "./assets/img/embedded_system.png",
+   "description": "Embedded hardware and firmware for monitoring and controlling on-site equipment remotely, from low-power wireless MCU design to integration with existing equipment and remote updates.",
+   "lead": "One small control module is enough to monitor and control even old equipment remotely. Manage it without going to the site.",
+   "intro": [
+    "Factories, stores and buildings still have plenty of equipment that can't be monitored remotely. You don't have to replace it all: add sensors and relays, connect them to a network, and you can monitor and control it remotely.",
+    "TabSpace designs its own hardware and firmware around low-power wireless MCUs to make control modules that suit the equipment on site. Remote updates let us keep improving them after installation."
+   ],
+   "issues": [
+    [
+     "The equipment is too old for remote control",
+     "We add relay, contact or sensor modules so you can control the equipment you already have remotely."
+    ],
+    [
+     "Even small problems mean a trip to the site",
+     "Remote monitoring and over-the-air (OTA) firmware updates cut down on visits."
+    ],
+    [
+     "You're tied to the manufacturer's board and can't change what it does",
+     "We analyze the board and move it to our own firmware, written for the way you operate."
+    ],
+    [
+     "Many appliances work only with a remote",
+     "We learn and replay infrared signals to control air conditioners and other appliances automatically."
+    ]
+   ],
+   "features": [
+    [
+     "chip",
+     "Remote relay and contact control",
+     "Remotely switches contact-driven equipment such as power, valves, doors and signs."
+    ],
+    [
+     "pulse",
+     "Sensor modules",
+     "Measure and report on-site conditions such as temperature, humidity, power use and open doors."
+    ],
+    [
+     "wifi",
+     "Infrared appliance control",
+     "Learns remote control signals to run air conditioners and fan coil units automatically."
+    ],
+    [
+     "code",
+     "Wired equipment gateway",
+     "Brings data from equipment that uses industrial wired communication onto the network."
+    ],
+    [
+     "cloud",
+     "Remote updates (OTA)",
+     "Updates the firmware on installed devices without a site visit."
+    ],
+    [
+     "wrench",
+     "Moving to our own firmware",
+     "Reuses your existing control board, reprogrammed for the way you operate."
+    ]
+   ],
+   "tech": [
+    [
+     "MCU",
+     "Low-power wireless MCUs based on ESP32 and ESP8266 SoCs"
+    ],
+    [
+     "Firmware",
+     "Tasmota customization, our own firmware, remote OTA updates"
+    ],
+    [
+     "Communications",
+     "Wi-Fi, wired Ethernet, short-range wireless, infrared, industrial wired communication"
+    ],
+    [
+     "Enclosures",
+     "3D modeling and 3D-printed cases, with injection molding arranged through outside manufacturers"
+    ]
+   ],
+   "related": [
+    [
+     "IoT Product Development",
+     "We develop everything from circuit and PCB to firmware, server and app.",
+     "product-development.html"
+    ],
+    [
+     "Reverse Engineering",
+     "Projects where we analyzed the communication of undocumented equipment and connected it.",
+     "reverse-engineering.html"
+    ],
+    [
+     "Technology",
+     "Our platform, network, cloud and hardware capabilities.",
+     "technology.html"
+    ]
+   ],
+   "projectCategories": []
+  },
+  {
+   "key": "area-unmanned",
+   "menu": "Unmanned Stores",
+   "icon": "./assets/img/store.png",
+   "description": "IoT for unmanned stores: manage access authentication, lights, air conditioning and signs remotely from one app. Includes our unmanned and hybrid store projects.",
+   "lead": "From access authentication to lights, air conditioning and signs, manage your store's equipment in one app and keep the store running without staff.",
+   "intro": [
+    "In an unmanned store, entry, lighting, heating and cooling have to work properly even when no one is there. If each system runs on its own, the owner ends up going to the store in person, and the point of running it unmanned is lost.",
+    "TabSpace brings the access reader and store equipment together in one app. Everything runs automatically to match business hours, and the owner can check on the store and fix problems remotely."
+   ],
+   "issues": [
+    [
+     "Entry has to be managed without staff",
+     "An access reader lets in only authenticated customers and keeps an entry log."
+    ],
+    [
+     "Equipment stays on after closing time",
+     "Lights, air conditioners and signs switch on and off automatically on the operating schedule."
+    ],
+    [
+     "You have to go in person to see how the store is doing",
+     "Check the equipment and the store in the app, and take action remotely."
+    ],
+    [
+     "The more stores you have, the harder they are to manage",
+     "Manage several stores together on one screen."
+    ]
+   ],
+   "features": [
+    [
+     "shield",
+     "Access authentication",
+     "Works with an access reader to control entry and keep a log."
+    ],
+    [
+     "bulb",
+     "Remote control of lights, air conditioners and signs",
+     "Switch store equipment on and off from one app."
+    ],
+    [
+     "chart",
+     "Automated operating schedule",
+     "Runs equipment automatically by business hours and day of the week."
+    ],
+    [
+     "pulse",
+     "AI visitor analysis",
+     "Analyzes visitor flow to help you make operating decisions."
+    ],
+    [
+     "mail",
+     "Fault alerts",
+     "Notifies you when equipment stops or its status changes."
+    ],
+    [
+     "grid",
+     "Multi-store management",
+     "Manage equipment and status for several stores on one screen."
+    ]
+   ],
+   "tech": [
+    [
+     "Entry",
+     "Access reader integration, entry log management"
+    ],
+    [
+     "Equipment control",
+     "Relays for lights, air conditioners and signs, infrared air conditioner control"
+    ],
+    [
+     "Platform",
+     "Store management app built on an open-source IoT platform, self-operated cloud"
+    ],
+    [
+     "Security",
+     "Store devices connected over an end-to-end encrypted network"
+    ]
+   ],
+   "related": [
+    [
+     "All unmanned store projects",
+     "See every unmanned store project on the Projects page.",
+     "projects.html#unmanned"
+    ],
+    [
+     "AI functions of our operations platform",
+     "Screens for AI anomaly detection, predictive maintenance and cost savings analysis.",
+     "solutions.html#realTitle"
+    ],
+    [
+     "Insight: automating unmanned store operations",
+     "How generative AI is changing the way unmanned stores are run.",
+     "insights.html"
+    ]
+   ],
+   "projectCategories": [
+    "unmanned",
+    "hybrid"
+   ]
+  }
+ ]
+}

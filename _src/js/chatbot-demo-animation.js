@@ -3,7 +3,7 @@
  * 실제 채팅처럼 타이핑 효과와 함께 순차적으로 메시지를 표시
  * 스크롤 시 Intersection Observer로 자동 시작
  *
- * 대화 시나리오 31개는 data/chatbot-scenarios.json 에 있고, 카드가 화면에 다가올 때 한 번만 받는다.
+ * 대화 시나리오 31개는 data/chatbot-scenarios.json(영어판은 .en.json) 에 있고, 카드가 화면에 다가올 때 한 번만 받는다.
  * 감속 모드(prefers-reduced-motion)에서는 타이핑 연출 없이 대화를 한 번에 보여준다.
  */
 
@@ -68,7 +68,7 @@ class ChatbotDemoAnimation {
    */
   loadScenarios() {
     if (!this.scenariosPromise) {
-      this.scenariosPromise = fetch('./data/chatbot-scenarios.json')
+      this.scenariosPromise = fetch(document.documentElement.lang === 'en' ? '../data/chatbot-scenarios.en.json' : './data/chatbot-scenarios.json')
         .then(response => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();

@@ -7,6 +7,8 @@
 (function () {
   'use strict';
 
+  var EN = document.documentElement.lang === 'en';
+
   var dialog = null;
   var group = [];
   var index = 0;
@@ -24,15 +26,15 @@
   function build() {
     dialog = document.createElement('dialog');
     dialog.className = 'lightbox';
-    dialog.setAttribute('aria-label', '이미지 크게 보기');
+    dialog.setAttribute('aria-label', EN ? 'Larger image' : '이미지 크게 보기');
     dialog.innerHTML =
       '<div class="lightbox-box">' +
         '<img class="lightbox-img" alt="">' +
         '<p class="lightbox-cap"><b></b><span></span></p>' +
         '<p class="lightbox-count" aria-live="polite"></p>' +
-        '<button type="button" class="lightbox-btn lightbox-prev"><span aria-hidden="true">‹</span><span class="sr-only">이전 이미지</span></button>' +
-        '<button type="button" class="lightbox-btn lightbox-next"><span aria-hidden="true">›</span><span class="sr-only">다음 이미지</span></button>' +
-        '<button type="button" class="lightbox-btn lightbox-x"><span aria-hidden="true">×</span><span class="sr-only">닫기</span></button>' +
+        '<button type="button" class="lightbox-btn lightbox-prev"><span aria-hidden="true">‹</span><span class="sr-only">' + (EN ? 'Previous image' : '이전 이미지') + '</span></button>' +
+        '<button type="button" class="lightbox-btn lightbox-next"><span aria-hidden="true">›</span><span class="sr-only">' + (EN ? 'Next image' : '다음 이미지') + '</span></button>' +
+        '<button type="button" class="lightbox-btn lightbox-x"><span aria-hidden="true">×</span><span class="sr-only">' + (EN ? 'Close' : '닫기') + '</span></button>' +
       '</div>';
     document.body.appendChild(dialog);
     dialog.querySelector('.lightbox-prev').addEventListener('click', function () { show(index - 1); });

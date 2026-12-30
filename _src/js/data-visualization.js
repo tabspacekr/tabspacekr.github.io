@@ -6,6 +6,11 @@
  * 자동 갱신은 해당 차트가 화면에 보이고 탭이 활성일 때만 돈다 (전략 문서 J1, A5).
  */
 
+// 차트 문구. 갱신 로직이 같은 이름으로 데이터셋을 찾으므로 여기 한 곳에만 둔다
+const VIZ_TEXT = document.documentElement.lang === 'en'
+  ? { locale: 'en-US', usage: 'Power use (kW)', predicted: 'Predicted use (kW)', temperature: 'Temperature (°C)', humidity: 'Humidity (%)', status: ['Normal', 'Warning', 'Offline'], countUnit: '', sectors: ['Unmanned stores', 'Commercial', 'Public sector'] }
+  : { locale: 'ko-KR', usage: '전력 소비 (kW)', predicted: '예측 소비 (kW)', temperature: '온도 (°C)', humidity: '습도 (%)', status: ['정상 작동', '경고', '오프라인'], countUnit: '개', sectors: ['무인매장', '상업시설', '공공영역'] };
+
 class DataVisualization {
   constructor() {
     this.charts = {};
@@ -136,7 +141,7 @@ class DataVisualization {
         labels: this.generateTimeLabels(24),
         datasets: [
           {
-            label: '전력 소비 (kW)',
+            label: VIZ_TEXT.usage,
             data: currentData,
             borderColor: this.colors.primary,
             backgroundColor: this.createGradient(ctx, this.colors.primary),
@@ -150,7 +155,7 @@ class DataVisualization {
             pointBorderWidth: 2
           },
           {
-            label: '예측 소비 (kW)',
+            label: VIZ_TEXT.predicted,
             data: predictedData,
             borderColor: this.colors.secondary,
             backgroundColor: 'transparent',
@@ -248,7 +253,7 @@ class DataVisualization {
         labels: this.generateTimeLabels(12, 'hour'),
         datasets: [
           {
-            label: '온도 (°C)',
+            label: VIZ_TEXT.temperature,
             data: this.generateTemperatureData(12),
             borderColor: this.colors.primary,
             backgroundColor: this.createGradient(ctx, this.colors.primary, 0.2),
@@ -260,7 +265,7 @@ class DataVisualization {
             pointHoverRadius: 7
           },
           {
-            label: '습도 (%)',
+            label: VIZ_TEXT.humidity,
             data: this.generateHumidityData(12),
             borderColor: this.colors.secondary,
             backgroundColor: this.createGradient(ctx, this.colors.secondary, 0.2),
@@ -347,7 +352,7 @@ class DataVisualization {
     const chart = new Chart(canvas, {
       type: 'doughnut',
       data: {
-        labels: ['정상 작동', '경고', '오프라인'],
+        labels: VIZ_TEXT.status,
         datasets: [{
           data: [deviceData.online, deviceData.warning, deviceData.offline],
           backgroundColor: [
@@ -384,7 +389,7 @@ class DataVisualization {
               label: function(context) {
                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
                 const percentage = ((context.parsed / total) * 100).toFixed(1);
-                return `${context.label}: ${context.parsed}개 (${percentage}%)`;
+                return `${context.label}: ${context.parsed}${VIZ_TEXT.countUnit} (${percentage}%)`;
               }
             }
           }
@@ -418,21 +423,21 @@ class DataVisualization {
         labels: ['2022', '2023', '2024', '2025'],
         datasets: [
           {
-            label: '무인매장',
+            label: VIZ_TEXT.sectors[0],
             data: [22, 26, 12, 10],
             backgroundColor: this.colors.primary,
             borderColor: this.colors.primary,
             borderWidth: 2
           },
           {
-            label: '상업시설',
+            label: VIZ_TEXT.sectors[1],
             data: [10, 19, 63, 70],
             backgroundColor: this.colors.secondary,
             borderColor: this.colors.secondary,
             borderWidth: 2
           },
           {
-            label: '공공영역',
+            label: VIZ_TEXT.sectors[2],
             data: [3, 3, 2, 3],
             backgroundColor: this.colors.tertiary,
             borderColor: this.colors.tertiary,
@@ -499,14 +504,14 @@ class DataVisualization {
 
     // Add new data point
     const now = new Date();
-    chart.data.labels.push(now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }));
+    chart.data.labels.push(now.toLocaleTimeString(VIZ_TEXT.locale, { hour: '2-digit', minute: '2-digit' }));
 
     let currentUsage = null;
     let predictedUsage = null;
 
     // First pass: generate predicted usage
     chart.data.datasets.forEach((dataset, index) => {
-      if (dataset.label.includes('예측')) {
+      if (dataset.label === VIZ_TEXT.predicted) {
         predictedUsage = 12 + Math.random() * 18;
         dataset.data.push(predictedUsage);
       }
@@ -514,7 +519,7 @@ class DataVisualization {
 
     // Second pass: generate other data with probability-based logic
     chart.data.datasets.forEach((dataset, index) => {
-      if (dataset.label.includes('전력')) {
+      if (dataset.label === VIZ_TEXT.usage) {
         if (predictedUsage !== null) {
           // Apply probability distribution for savings rate
           const rand = Math.random();
@@ -538,9 +543,9 @@ class DataVisualization {
           currentUsage = 10 + Math.random() * 20;
         }
         dataset.data.push(currentUsage);
-      } else if (dataset.label.includes('온도')) {
+      } else if (dataset.label === VIZ_TEXT.temperature) {
         dataset.data.push(18 + Math.random() * 8);
-      } else if (dataset.label.includes('습도')) {
+      } else if (dataset.label === VIZ_TEXT.humidity) {
         dataset.data.push(40 + Math.random() * 30);
       }
     });
@@ -730,10 +735,10 @@ class DataVisualization {
       const time = new Date(now);
       if (unit === 'hour') {
         time.setHours(time.getHours() - i);
-        labels.push(time.toLocaleTimeString('ko-KR', { hour: '2-digit' }));
+        labels.push(time.toLocaleTimeString(VIZ_TEXT.locale, { hour: '2-digit' }));
       } else {
         time.setMinutes(time.getMinutes() - i * 5);
-        labels.push(time.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }));
+        labels.push(time.toLocaleTimeString(VIZ_TEXT.locale, { hour: '2-digit', minute: '2-digit' }));
       }
     }
 
