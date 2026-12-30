@@ -7,10 +7,10 @@ name: Homepage performance
 
 on:
   pull_request:
-    paths: ['index.html', '_src/**', 'assets/**', 'data/**', 'tools/**', '.github/workflows/homepage-perf.yml']
+    paths: ['*.html', 'en/**', '_src/**', 'assets/**', 'data/**', 'tools/**', '.github/workflows/homepage-perf.yml']
   push:
     branches: [main]
-    paths: ['index.html', '_src/**', 'assets/**', 'data/**', 'tools/**', '.github/workflows/homepage-perf.yml']
+    paths: ['*.html', 'en/**', '_src/**', 'assets/**', 'data/**', 'tools/**', '.github/workflows/homepage-perf.yml']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,8 @@ jobs:
         working-directory: tools
 
   regress:
-    runs-on: ubuntu-latest
+    # Playwright 1.56.1 은 ubuntu-latest(26.04)용 Chromium 을 받지 못한다(2026-11 CI 실패). Playwright 를 올리기 전까지 24.04 로 고정
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
