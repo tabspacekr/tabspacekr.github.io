@@ -1,0 +1,204 @@
+{
+  "areas": [
+    {
+      "key": "area-zeb",
+      "menu": "Gestion du bâtiment",
+      "icon": "./assets/img/buildings.png",
+      "description": "Suivi énergétique et automatisation des bâtiments existants : relevés par équipement et par local, CVC et éclairage commandés selon l’occupation.",
+      "lead": "Mesurer l’énergie consommée dans les bâtiments existants et commander chauffage, climatisation, ventilation et éclairage sur un seul écran, sans remplacer les équipements qui fonctionnent.",
+      "intro": [
+        "Dans les bâtiments existants, le chauffage, la climatisation, la ventilation et l’éclairage proviennent souvent de fabricants différents et se commandent séparément. Il est difficile de connaître leur consommation globale, et des équipements continuent de fonctionner dans des locaux inoccupés.",
+        "TabSpace ajoute des compteurs, des capteurs et des relais aux équipements déjà en place et réunit les relevés et les commandes dans une seule console web. Pour les projets en Europe, nous développons les composants et le logiciel avec l’intégrateur, qui les installe dans son propre système. Notre offre s’adresse exclusivement aux entreprises."
+      ],
+      "issues": [
+        [
+          "Les locaux vides restent chauffés, climatisés et éclairés",
+          "L’occupation est prévue à partir des capteurs et des emplois du temps, et les locaux vides passent automatiquement en mode économie d’énergie."
+        ],
+        [
+          "On ne sait pas où l’énergie est gaspillée",
+          "Des tableaux de bord et des rapports indiquent la consommation par équipement et par local."
+        ],
+        [
+          "Chaque fabricant a son propre système de commande",
+          "Les équipements de différents fabricants sont surveillés et commandés sur un seul écran."
+        ],
+        [
+          "On ne remarque un problème qu’une fois l’équipement en panne",
+          "Un système de détection d’anomalies, entraîné sur le fonctionnement normal, signale tôt les comportements inhabituels."
+        ]
+      ],
+      "features": [
+        [
+          "pulse",
+          "Comptage de l’énergie",
+          "Des compteurs électriques et des capteurs de courant relèvent la consommation par équipement et par local en temps réel."
+        ],
+        [
+          "badge",
+          "Commande selon l’occupation",
+          "Les équipements de CVC et l’éclairage sont mis en marche et arrêtés automatiquement selon l’occupation prévue et les horaires d’exploitation."
+        ],
+        [
+          "grid",
+          "CVC, éclairage et ventilation réunis",
+          "Les équipements de différents fabricants se commandent sur un seul écran."
+        ],
+        [
+          "shield",
+          "Détection d’anomalies",
+          "La température, l’humidité, le CO2, l’occupation et l’énergie sont analysés ensemble pour repérer les écarts par rapport au fonctionnement normal."
+        ],
+        [
+          "bulb",
+          "Suivi du solaire et des batteries",
+          "Affiche la production solaire et la charge restante des batteries, et prévoit l’évolution du niveau de charge."
+        ],
+        [
+          "chart",
+          "Rapports énergétiques",
+          "Rapports quotidiens et mensuels sur la consommation et les économies réalisées."
+        ]
+      ],
+      "tech": [
+        [
+          "Mesure",
+          "Compteurs électriques, capteurs de courant (TC) et capteurs de température, d’humidité et de CO2"
+        ],
+        [
+          "Commande",
+          "Relais pour les appareils de CVC et l’éclairage, commande infrarouge, raccordement d’équipements par Modbus"
+        ],
+        [
+          "Plateforme",
+          "Notre propre tableau de bord, basé sur une plateforme IoT open source, et un cloud exploité par TabSpace ; pour chaque projet en Europe, le lieu d’hébergement est fixé d’un commun accord"
+        ],
+        [
+          "Analyse",
+          "Détection d’anomalies non supervisée, commande fondée sur la prévision d’occupation"
+        ]
+      ],
+      "related": [
+        [
+          "Intégration d’équipements",
+          "Comment nous raccordons des équipements non documentés ou qui ne sont plus pris en charge par leur fabricant.",
+          "reverse-engineering.html"
+        ],
+        [
+          "Systèmes embarqués",
+          "Les modules relais, capteurs et passerelles utilisés pour le comptage et la commande.",
+          "area-embedded.html"
+        ],
+        [
+          "Références",
+          "Six projets réalisés en Corée, dont des salles de cours qui gèrent leur énergie.",
+          "projects.html"
+        ]
+      ],
+      "projectCategories": [],
+      "issuesTitle": "Bâtiments existants : problèmes et solutions",
+      "featuresTitle": "Fonctions",
+      "featuresDesc": "Nos modules sont des composants du système de l’intégrateur. Ce sont des versions destinées au marché coréen (KC), qui ne sont actuellement proposées à la vente ni dans l’UE ni en Suisse. Nous développons les versions européennes projet par projet."
+    },
+    {
+      "key": "area-embedded",
+      "menu": "Systèmes embarqués",
+      "icon": "./assets/img/embedded_system.png",
+      "description": "Modules relais, capteurs et passerelles avec firmware maison pour surveiller et commander à distance les équipements existants, de la conception ESP32 à la mise à jour OTA.",
+      "lead": "De petits modules de commande rendent les équipements existants accessibles à distance : on peut les mettre en marche ou les arrêter, relever leurs données et les mettre à jour sans se déplacer.",
+      "intro": [
+        "Dans les usines, les commerces et les bâtiments, de nombreux équipements ne peuvent toujours pas être surveillés à distance. Il n’est pas nécessaire de tous les remplacer : l’ajout de capteurs, de relais et d’une connexion réseau permet de les surveiller et de les commander à distance.",
+        "TabSpace conçoit son propre matériel et son propre firmware autour de microcontrôleurs sans fil à basse consommation, et réalise des modules de commande adaptés aux équipements en place. Nous les développons pour les intégrateurs et les fabricants. Notre offre s’adresse exclusivement aux entreprises."
+      ],
+      "issues": [
+        [
+          "L’équipement est trop ancien pour être commandé à distance",
+          "Nous ajoutons des modules relais, contact ou capteur qui permettent de commander à distance l’équipement existant."
+        ],
+        [
+          "Le moindre problème impose un déplacement",
+          "La télésurveillance et la mise à jour du firmware à distance (OTA) réduisent le nombre de déplacements."
+        ],
+        [
+          "La carte du fabricant ne peut pas être adaptée",
+          "Nous analysons la carte du client et y installons notre propre firmware, écrit en fonction de son mode d’exploitation."
+        ],
+        [
+          "Beaucoup d’appareils ne se commandent qu’avec une télécommande",
+          "Nous enregistrons et reproduisons les signaux infrarouges pour commander automatiquement les climatiseurs et d’autres appareils."
+        ]
+      ],
+      "features": [
+        [
+          "chip",
+          "Commande par relais et par contact",
+          "Commute à distance les équipements commandés par contact : alimentations, vannes, portes ou enseignes."
+        ],
+        [
+          "pulse",
+          "Modules capteurs",
+          "Mesurent et transmettent l’état du site : température, humidité, consommation électrique ou ouverture des portes."
+        ],
+        [
+          "wifi",
+          "Commande infrarouge",
+          "Enregistre les signaux des télécommandes pour piloter automatiquement climatiseurs et ventilo-convecteurs."
+        ],
+        [
+          "code",
+          "Passerelle pour équipements filaires",
+          "Transmet au réseau les données d’équipements à communication industrielle filaire, comme RS485 ou Modbus."
+        ],
+        [
+          "cloud",
+          "Mise à jour à distance (OTA)",
+          "Met à jour le firmware des appareils installés sans déplacement sur site."
+        ],
+        [
+          "wrench",
+          "Notre firmware sur des cartes existantes",
+          "La carte de commande existante reste en service, reprogrammée selon le mode d’exploitation du client."
+        ]
+      ],
+      "tech": [
+        [
+          "Microcontrôleur",
+          "Microcontrôleurs sans fil à basse consommation, basés sur les SoC ESP32 et ESP8266"
+        ],
+        [
+          "Firmware",
+          "Adaptation de Tasmota, firmware maison, mises à jour OTA"
+        ],
+        [
+          "Communication",
+          "Wi-Fi, Ethernet filaire, BLE, Zigbee, LoRa, infrarouge, RS485, Modbus. LoRa : notre matériel coréen utilise la bande des 920 MHz ; une version européenne (868 MHz) reste à concevoir"
+        ],
+        [
+          "Boîtiers",
+          "Modélisation 3D et boîtiers imprimés en 3D, moulage par injection confié à des fabricants externes"
+        ]
+      ],
+      "related": [
+        [
+          "Développement produit",
+          "Du circuit et du PCB au firmware, au serveur et à l’application, pour un produit vendu sous votre marque.",
+          "product-development.html"
+        ],
+        [
+          "Intégration d’équipements",
+          "Des projets où nous avons étudié la communication d’équipements sans documentation, puis les avons raccordés.",
+          "reverse-engineering.html"
+        ],
+        [
+          "Technologie",
+          "Plateforme, réseau, cloud et matériel en un coup d’œil.",
+          "technology.html"
+        ]
+      ],
+      "projectCategories": [],
+      "issuesTitle": "Problèmes courants sur le terrain et nos solutions",
+      "featuresTitle": "Fonctions",
+      "featuresDesc": "Les appareils décrits ici sont des versions destinées au marché coréen (KC). Ils ne sont actuellement proposés à la vente ni dans l’UE ni en Suisse. Nous développons les versions européennes projet par projet."
+    }
+  ]
+}

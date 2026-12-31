@@ -1,0 +1,77 @@
+<!--page {"key":"reverse-engineering","title":"Intégration d’équipements","description":"Nous raccordons à une plateforme commune des équipements non documentés ou que le fabricant ne suit plus. Ils restent en service et peuvent être surveillés et commandés.","lead":"Un équipement sans documentation ou sans prise en charge du fabricant n’est pas forcément à remplacer : nous étudions sa communication et, si c’est possible, nous le raccordons à votre système."}-->
+<div class="inner">
+  <section class="sec" aria-labelledby="whyTitle">
+    <h2 class="sec-title" id="whyTitle">Garder les équipements en service plutôt que de les remplacer</h2>
+    <div class="prose">
+      <p>Beaucoup d’équipements ne fonctionnent que de la façon prévue par leur fabricant. Si celui-ci arrête son service, ou s’il n’existe pas de documentation, même un équipement en état de marche ne peut plus être relié à d’autres systèmes et finit par être remplacé.</p>
+      <p>TabSpace assure l’interopérabilité. Nous observons les messages qu’un appareil envoie et reçoit, nous en déterminons la structure et nous raccordons l’appareil à une plateforme commune. L’appareil reste en place, et des équipements de plusieurs fabricants peuvent être pilotés sur un même écran.</p>
+      <p>Nous travaillons uniquement sur des équipements dont le client est propriétaire ou qu’il est autorisé à exploiter.</p>
+    </div>
+    <ul class="flow" aria-label="Notre démarche">
+      <li><span class="ic">{{icon:pulse}}</span><div><b>Observer</b><span>Enregistrer la communication en fonctionnement normal</span></div></li>
+      <li><span class="ic">{{icon:code}}</span><div><b>Interpréter</b><span>Déterminer la structure et le sens des messages</span></div></li>
+      <li><span class="ic">{{icon:wrench}}</span><div><b>Raccorder</b><span>Vérifier en environnement de test, puis mettre en œuvre sur site</span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="caseTitle">
+    <h2 class="sec-title" id="caseTitle">Projets</h2>
+    <p class="sec-desc">Projets réalisés en Corée. Nous ne citons ni les clients ni les fabricants.</p>
+    <ul class="cards">
+      <li class="card">
+        <div class="head"><span class="badge tag">Passerelle</span><span class="meta">2026</span></div>
+        <h3>Une passerelle compatible pour la climatisation tertiaire</h3>
+        <p>Une passerelle relie normalement les climatiseurs de bâtiments tertiaires au système de supervision centralisée. Nous avons réalisé un appareil compatible sur une carte IoT économique, et le système central le reconnaît comme une passerelle.</p>
+        <p class="meta more">CVC · Passerelle compatible</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Infrarouge</span><span class="meta">2026</span></div>
+        <h3>Climatiseurs et ventilo-convecteurs à télécommande infrarouge</h3>
+        <p>Nous avons créé un outil qui capte et décode les signaux des télécommandes infrarouges. Grâce à lui, les ventilo-convecteurs d’un site se commandent maintenant depuis la plateforme IoT, en chauffage comme en refroidissement.</p>
+        <p class="meta more">Infrarouge · Base de signaux</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Service arrêté</span><span class="meta">2026</span></div>
+        <h3>Serrures sans fil pour casiers professionnels</h3>
+        <p>Le fabricant avait arrêté le service associé à ces serrures. Nous avons analysé leur communication et les avons raccordées à notre propre serveur de commande. L’ouverture à distance et la consultation de l’état fonctionnent à nouveau, et les serrures restent en service.</p>
+        <p class="meta more">Radio courte portée · Serveur de commande maison</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Réemploi du matériel</span><span class="meta">2026</span></div>
+        <h3>Notre firmware sur des cartes de contrôle d’accès existantes</h3>
+        <p>Nous avons analysé les cartes de contrôle d’accès d’un client et remplacé leur firmware par le nôtre, écrit en fonction de son mode d’exploitation. Les cartes existantes ont été réutilisées.</p>
+        <p class="meta more">Carte de commande · Firmware</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Commande locale</span><span class="meta">2026</span></div>
+        <h3>Serrures connectées dans des espaces partagés</h3>
+        <p>Nous avons raccordé à notre propre plateforme les serrures connectées d’espaces partagés ; elles fonctionnent ainsi sans cloud externe. L’application et la console web permettent d’ouvrir à distance, de gérer les codes d’accès et de consulter l’historique des entrées.</p>
+        <p class="meta more">Radio courte portée · Pont · Application et console web</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Outil d’analyse</span><span class="meta">2026</span></div>
+        <h3>Outil d’analyse pour équipements filaires</h3>
+        <p>Nous avons créé un outil de terrain pour les équipements à liaison série filaire, comme les panneaux de commande dans les logements ou les lignes d’appel d’ascenseur. Il détermine automatiquement la structure des messages et aide à associer chaque message à sa fonction.</p>
+        <p class="meta more">Liaison série filaire · Outil web de terrain</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="ruleTitle">
+    <h2 class="sec-title" id="ruleTitle">Nos principes de travail</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Équipements</th><td>Nous travaillons uniquement sur des équipements dont le client est propriétaire ou qu’il est autorisé à exploiter.</td></tr>
+        <tr><th scope="row">Finalité</th><td>Nos analyses servent uniquement à assurer l’interopérabilité, à pallier l’arrêt d’un service ou à réutiliser des équipements.</td></tr>
+        <tr><th scope="row">Sécurité</th><td>Avant toute mise en œuvre sur site, nous vérifions la solution en environnement de test. Nous conservons une sauvegarde qui permet de remettre l’équipement dans son état d’origine.</td></tr>
+        <tr><th scope="row">Confidentialité</th><td>Nous ne divulguons ni les résultats de nos analyses, ni aucune information sur le client ou le fabricant.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="notice">Les appareils présentés ici sont des versions destinées au marché coréen (KC). Ils ne sont actuellement proposés à la vente ni dans l’UE ni en Suisse. Nous développons les versions européennes projet par projet.</p>
+  <div class="cta-box" style="margin-top:32px">
+    <div><h2>Avez-vous un équipement impossible à raccorder ?</h2><p>Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment. Notre offre s’adresse exclusivement aux entreprises.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Faire étudier vos équipements</a></div>
+  </div>
+</div>

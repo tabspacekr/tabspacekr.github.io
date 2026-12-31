@@ -1,0 +1,77 @@
+<!--page {"key":"reverse-engineering","title":"Anlagenintegration","description":"Wir binden Anlagen ohne Dokumentation oder Herstellerunterstützung an eine gemeinsame Plattform an. Sie bleiben in Betrieb und lassen sich überwachen und steuern.","lead":"Anlagen ohne Dokumentation oder Herstellerunterstützung müssen nicht zwangsläufig ersetzt werden: Wir untersuchen, wie sie kommunizieren, und binden sie, wenn möglich, an Ihr System an."}-->
+<div class="inner">
+  <section class="sec" aria-labelledby="whyTitle">
+    <h2 class="sec-title" id="whyTitle">Anlagen weiter nutzen statt ersetzen</h2>
+    <div class="prose">
+      <p>Viele Anlagen funktionieren nur so, wie es der Hersteller vorgesehen hat. Stellt er seinen Dienst ein oder fehlt die Dokumentation, lassen sich selbst einwandfreie Geräte nicht mit anderen Systemen verbinden. Am Ende werden sie ersetzt.</p>
+      <p>TabSpace stellt Interoperabilität her. Wir beobachten, welche Datentelegramme ein Gerät sendet und empfängt, ermitteln ihren Aufbau und binden das Gerät an eine gemeinsame Plattform an. Das Gerät bleibt an seinem Platz, und Anlagen mehrerer Hersteller lassen sich auf einem Bildschirm bedienen.</p>
+      <p>Wir arbeiten nur an Anlagen, die dem Kunden gehören oder zu deren Betrieb er berechtigt ist.</p>
+    </div>
+    <ul class="flow" aria-label="So gehen wir vor">
+      <li><span class="ic">{{icon:pulse}}</span><div><b>Beobachten</b><span>Kommunikation im normalen Betrieb aufzeichnen</span></div></li>
+      <li><span class="ic">{{icon:code}}</span><div><b>Auswerten</b><span>Aufbau und Bedeutung der Telegramme ermitteln</span></div></li>
+      <li><span class="ic">{{icon:wrench}}</span><div><b>Anbinden</b><span>In der Testumgebung prüfen, danach Einsatz vor Ort</span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="caseTitle">
+    <h2 class="sec-title" id="caseTitle">Projekte</h2>
+    <p class="sec-desc">Projekte in Korea. Namen von Kunden und Herstellern nennen wir nicht.</p>
+    <ul class="cards">
+      <li class="card">
+        <div class="head"><span class="badge tag">Gateway</span><span class="meta">2026</span></div>
+        <h3>Kompatibles Gateway für gewerbliche Klimaanlagen</h3>
+        <p>Üblicherweise verbindet ein Gateway gewerbliche Klimaanlagen mit dem zentralen Überwachungssystem. Wir haben auf einer preiswerten IoT-Platine ein kompatibles Gerät gebaut, das vom zentralen System als Gateway erkannt wird.</p>
+        <p class="meta more">Klimatechnik · Kompatibles Gateway</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Infrarot</span><span class="meta">2026</span></div>
+        <h3>Klimageräte mit Infrarot-Fernbedienung</h3>
+        <p>Wir haben ein Werkzeug gebaut, das die Signale der Infrarot-Fernbedienungen von Klimageräten und Gebläsekonvektoren erfasst und decodiert. Damit lassen sich die Gebläsekonvektoren an einem Standort nun über die IoT-Plattform zum Heizen und Kühlen steuern.</p>
+        <p class="meta more">Infrarot · Signaldatenbank</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Dienst eingestellt</span><span class="meta">2026</span></div>
+        <h3>Funkschlösser an gewerblichen Schließfächern</h3>
+        <p>Der Hersteller hatte seinen Dienst für diese Schlösser eingestellt. Wir haben ihre Kommunikation analysiert und sie an unseren eigenen Steuerungsserver angebunden. Fernöffnung und Statusabfrage funktionieren wieder, und die Schlösser bleiben in Betrieb.</p>
+        <p class="meta more">Nahbereichsfunk · Eigener Steuerungsserver</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Weiterverwendung</span><span class="meta">2026</span></div>
+        <h3>Eigene Firmware für vorhandene Zutrittstechnik</h3>
+        <p>Wir haben die Platinen der Zutrittskontrolle eines Kunden analysiert und die Firmware durch eine eigene ersetzt, die auf seine Betriebsabläufe zugeschnitten ist. Die vorhandenen Platinen wurden weiterverwendet.</p>
+        <p class="meta more">Steuerplatine · Firmware</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Lokale Steuerung</span><span class="meta">2026</span></div>
+        <h3>Türschlösser in gemeinsam genutzten Räumen</h3>
+        <p>Wir haben elektronische Türschlösser in gemeinsam genutzten Räumen an unsere eigene Plattform angebunden, sodass sie ohne externe Cloud laufen. App und Webkonsole bieten Fernöffnung, Verwaltung der Zutrittscodes und ein Zutrittsprotokoll.</p>
+        <p class="meta more">Nahbereichsfunk · Bridge · App und Webkonsole</p>
+      </li>
+      <li class="card">
+        <div class="head"><span class="badge tag">Analysewerkzeug</span><span class="meta">2026</span></div>
+        <h3>Analysewerkzeug für kabelgebundene Geräte</h3>
+        <p>Für Geräte mit serieller Kommunikation über Kabel, etwa Wandbediengeräte in Wohnungen und Rufleitungen von Aufzügen, haben wir ein Werkzeug für den Einsatz vor Ort gebaut. Es erkennt den Aufbau der Telegramme automatisch und hilft, jedes Telegramm seiner Funktion zuzuordnen.</p>
+        <p class="meta more">Serielle Leitung · Web-Tool vor Ort</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="ruleTitle">
+    <h2 class="sec-title" id="ruleTitle">Unsere Arbeitsgrundsätze</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Anlagen</th><td>Wir arbeiten nur an Anlagen, die dem Kunden gehören oder zu deren Betrieb er berechtigt ist.</td></tr>
+        <tr><th scope="row">Zweck</th><td>Wir analysieren nur, um Interoperabilität herzustellen, einen eingestellten Dienst zu ersetzen oder Anlagen weiterzuverwenden.</td></tr>
+        <tr><th scope="row">Sicherheit</th><td>Wir prüfen jede Änderung in einer Testumgebung, bevor sie vor Ort eingesetzt wird. Außerdem bewahren wir eine Sicherungskopie auf, damit sich der ursprüngliche Zustand wiederherstellen lässt.</td></tr>
+        <tr><th scope="row">Vertraulichkeit</th><td>Wir geben weder unsere Erkenntnisse noch Informationen über Kunden oder Hersteller weiter.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="notice">Die hier gezeigten und beschriebenen Geräte sind Ausführungen für den koreanischen Markt (KC). Sie werden derzeit weder in der EU noch in der Schweiz zum Verkauf angeboten. Europäische Ausführungen entwickeln wir projektbezogen.</p>
+  <div class="cta-box" style="margin-top:32px">
+    <div><h2>Haben Sie Anlagen, die sich nicht anbinden lassen?</h2><p>Senden Sie uns Ihre Anlagenliste oder Fotos. Wir sagen Ihnen, ob und wie eine Anbindung möglich ist. Unser Angebot richtet sich ausschließlich an Unternehmen.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Anbindung anfragen</a></div>
+  </div>
+</div>

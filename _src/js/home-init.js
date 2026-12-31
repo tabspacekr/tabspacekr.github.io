@@ -7,8 +7,7 @@
 (function () {
   'use strict';
 
-  var EN = document.documentElement.lang === 'en';
-  var CHART_SRC = (EN ? '../' : './') + 'assets/vendor/chart-4.4.1.umd.min.js';
+  var CHART_SRC = TS_TEXT.base + 'assets/vendor/chart-4.4.1.umd.min.js';
   var chartPromise = null;
 
   function loadChartJs() {
@@ -80,7 +79,7 @@
   window.startEnvironmentUpdates = function () {
     if (!window.dataVizInstance) return;
     window.dataVizInstance.startAutoUpdate('environment-chart', 5000);
-    alert(EN ? 'Live updates have started.' : '실시간 업데이트가 시작되었습니다!');
+    alert(TS_TEXT.liveStarted);
   };
 
   /**

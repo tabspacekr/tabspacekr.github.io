@@ -1,13 +1,30 @@
 // 언어별 공용 문구 — 머리·메뉴·푸터·카드·상세 페이지 틀(pages.mjs)이 쓴다. 본문은 여기 두지 않는다:
 // 한국어 본문은 _src/pages·_src/areas.json·data/, 영어 본문은 _src/en/ 아래 같은 이름의 파일에 있다.
-// 두 언어의 키 구성은 같아야 한다(checkKeys 가 빌드 때 확인).
+// 독일어·프랑스어판(_src/de·_src/fr)은 유럽 고객용으로 고른 페이지만 있고 메뉴 구성도 다르다.
+// 한국어·영어, 독일어·프랑스어끼리는 키 구성이 같아야 한다(checkKeys 가 빌드 때 확인).
 
 const EMAIL_LAW_COMMENT = '<!-- 이메일 무단수집 거부 고지(정보통신망법 제50조의2): 법적 보호는 "수집을 거부하는 의사가 명시된" 홈페이지에서만 성립하므로 모든 페이지 본문에 상시 노출한다 -->';
+
+// 언어판마다 다른 기능: 네이버 등 한국어 링크, 방문 통계(독일은 사전 동의 필요), 프로젝트·인사이트 전체 목록, 글꼴
+const ASIA = { koreanLinks: true, analytics: true, fullData: true, fonts: ['atoz/atoz-400.woff2', 'atoz/atoz-700.woff2'] };
+const EUROPE = {
+  koreanLinks: false, analytics: false, fullData: false, fonts: ['outfit/outfit-latin.woff2'],
+  brand: 'TabSpace', legalName: 'TabSpace Co., Ltd.', alternateName: '탭스페이스',
+  address: { '@type': 'PostalAddress', streetAddress: '405, 18 Maebongsan-ro', addressLocality: 'Mapo-gu', addressRegion: 'Seoul', addressCountry: 'KR' },
+  nav: [
+    ['company', ['about', 'technology']],
+    ['services', ['area-zeb', 'area-embedded', 'reverse-engineering', 'product-development']],
+    ['work', ['projects']],
+    ['support', ['contact']],
+  ],
+  extraNav: [['policy', ['impressum', 'privacy']], ['links', ['github']]],
+};
 
 const ko = {
   lang: 'ko',
   prefix: '',               // 저장소 루트
   ldLang: 'ko-KR',
+  ...ASIA,
   ogLocale: 'ko_KR',
   ogImage: 'og-image.jpg',
   brand: '탭스페이스',
@@ -73,6 +90,7 @@ const en = {
   lang: 'en',
   prefix: 'en/',
   ldLang: 'en',
+  ...ASIA,
   ogLocale: 'en_US',
   ogImage: 'og-image-en.jpg',
   brand: 'TabSpace',
@@ -134,6 +152,106 @@ const en = {
   },
 };
 
+const de = {
+  lang: 'de',
+  prefix: 'de/',
+  ldLang: 'de',
+  ogLocale: 'de_DE',
+  ogImage: 'og-image-de.jpg',
+  langName: 'Deutsch',
+  langGroup: 'Sprache',
+  ...EUROPE,
+  orgDescription: 'Entwicklungspartner für die Überwachung und Steuerung bestehender Gebäudetechnik',
+  homeTitle: 'TabSpace – Bestehende Gebäudetechnik überwachen und steuern',
+  ogImageAlt: 'TabSpace – bestehende Gebäudetechnik überwachen und steuern',
+  groups: { company: 'Unternehmen', services: 'Leistungen', work: 'Referenzen', support: 'Kontakt', policy: 'Rechtliches', links: 'Links' },
+  menu: {
+    about: 'Über uns', technology: 'Technologie',
+    'area-zeb': 'Gebäudeautomation', 'area-embedded': 'Embedded-Systeme', 'reverse-engineering': 'Anlagenintegration', 'product-development': 'Produktentwicklung',
+    projects: 'Referenzen', contact: 'Kontakt', impressum: 'Impressum', privacy: 'Datenschutz', github: 'GitHub',
+  },
+  home: 'Startseite',
+  newWindowTitle: 'Öffnet in einem neuen Fenster',
+  newWindow: '(neues Fenster)',
+  skip: 'Zum Inhalt springen',
+  topline: 'TabSpace vernetzt bestehende Gebäudetechnik – herstellerübergreifend.',
+  theme: { group: 'Farbschema', auto: 'Auto', light: 'Hell', dark: 'Dunkel' },
+  logoLabel: 'TabSpace',
+  logoTag: 'IoT für bestehende Gebäudetechnik',
+  mainNav: 'Hauptmenü',
+  allMenu: 'Alle Seiten',
+  allMenuOpen: 'Menü öffnen',
+  allMenuClose: 'Menü schließen',
+  subNav: (name) => `Untermenü ${name}`,
+  crumb: 'Sie sind hier',
+  foot: {
+    quick: 'Schnellzugriff', inquiry: 'Projekt anfragen', work: 'Referenzen',
+    company: 'TabSpace Co., Ltd.', address: '405, 18 Maebongsan-ro, Mapo-gu, Seoul, Republik Korea',
+    office: 'Büro (tagsüber, koreanische Zeit)', officeTel: '+827077805577', officeNo: '+82-70-7780-5577',
+    registration: 'Unser Angebot richtet sich ausschließlich an Unternehmen.',
+    guide: 'Informationen', links: 'Links', github: 'TabSpace auf GitHub',
+  },
+  quick: { label: 'Schnellmenü', inquiry: 'Kontakt', work: 'Referenzen', open: 'Schnellmenü öffnen', top: 'Nach oben' },
+  filterGroup: 'Kategorie', filterAll: 'Alle', blogOpens: '',
+  logoAlt: (title) => `${title} – Logo`, photoAlt: (title) => `Bild zu ${title}`,
+  readTime: (t) => t,
+  area: {
+    more: 'Mehr erfahren', intro: (m) => `Über ${m}`,
+    issues: 'Typische Probleme und unsere Lösung', features: 'Funktionen', tech: 'Technik', related: 'Weitere Themen',
+    ctaTitle: () => 'Welche Anlagen möchten Sie anbinden?', ctaText: 'Senden Sie uns Ihre Anlagenliste oder Fotos. Wir sagen Ihnen, ob und wie sich die Geräte anbinden lassen.', cta: 'Anlagen prüfen lassen',
+  },
+};
+
+const fr = {
+  lang: 'fr',
+  prefix: 'fr/',
+  ldLang: 'fr',
+  ogLocale: 'fr_FR',
+  ogImage: 'og-image-fr.jpg',
+  langName: 'Français',
+  langGroup: 'Langue',
+  ...EUROPE,
+  orgDescription: 'Partenaire de développement pour la surveillance et la commande des installations techniques existantes',
+  homeTitle: 'TabSpace – Surveiller et commander les installations existantes',
+  ogImageAlt: 'TabSpace – surveiller et commander les installations existantes',
+  groups: { company: 'Entreprise', services: 'Services', work: 'Références', support: 'Contact', policy: 'Informations légales', links: 'Liens' },
+  menu: {
+    about: 'À propos', technology: 'Technologie',
+    'area-zeb': 'Gestion du bâtiment', 'area-embedded': 'Systèmes embarqués', 'reverse-engineering': "Intégration d’équipements", 'product-development': 'Développement produit',
+    projects: 'Références', contact: 'Contact', impressum: 'Mentions légales', privacy: 'Confidentialité', github: 'GitHub',
+  },
+  home: 'Accueil',
+  newWindowTitle: "S’ouvre dans une nouvelle fenêtre",
+  newWindow: '(nouvelle fenêtre)',
+  skip: 'Aller au contenu',
+  topline: 'TabSpace relie les installations existantes, quel que soit le fabricant.',
+  theme: { group: 'Thème de couleur', auto: 'Auto', light: 'Clair', dark: 'Sombre' },
+  logoLabel: 'TabSpace',
+  logoTag: "L’IoT pour les installations existantes",
+  mainNav: 'Menu principal',
+  allMenu: 'Toutes les pages',
+  allMenuOpen: 'Ouvrir le menu',
+  allMenuClose: 'Fermer le menu',
+  subNav: (name) => `Sous-menu ${name}`,
+  crumb: 'Vous êtes ici',
+  foot: {
+    quick: 'Accès rapide', inquiry: 'Parler de votre projet', work: 'Références',
+    company: 'TabSpace Co., Ltd.', address: '405, 18 Maebongsan-ro, Mapo-gu, Séoul, République de Corée',
+    office: 'Bureau (en journée, heure coréenne)', officeTel: '+827077805577', officeNo: '+82-70-7780-5577',
+    registration: "Notre offre s’adresse exclusivement aux entreprises.",
+    guide: 'Informations', links: 'Liens', github: 'TabSpace sur GitHub',
+  },
+  quick: { label: 'Menu rapide', inquiry: 'Contact', work: 'Références', open: 'Ouvrir le menu rapide', top: 'Haut de page' },
+  filterGroup: 'Catégorie', filterAll: 'Toutes', blogOpens: '',
+  logoAlt: (title) => `${title} – logo`, photoAlt: (title) => `Image de ${title}`,
+  readTime: (t) => t,
+  area: {
+    more: 'En savoir plus', intro: (m) => `Présentation : ${m}`,
+    issues: 'Problèmes courants et solutions', features: 'Fonctions', tech: 'Technique', related: 'À lire aussi',
+    ctaTitle: () => 'Quels équipements souhaitez-vous raccorder ?', ctaText: 'Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment.', cta: 'Faire étudier vos équipements',
+  },
+};
+
 function checkKeys(a, b, at = '') {
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
     if (!(k in a) || !(k in b)) throw new Error(`i18n.mjs: ${at}${k} 가 한 언어에만 있다`);
@@ -141,6 +259,7 @@ function checkKeys(a, b, at = '') {
   }
 }
 checkKeys(ko, en);
+checkKeys(de, fr);
 
-export const STRINGS = { ko, en };
+export const STRINGS = { ko, en, de, fr };
 export const LANGS = Object.keys(STRINGS);

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="author" content="TabSpace">
+  <title>Technologie | TabSpace</title>
+  <meta name="description" content="Les techniques utilisées par TabSpace : Home Assistant et nos propres composants, Modbus, RS485, liaisons sans fil, réseau ZeroTier chiffré, matériel et firmware ESP32.">
+  <link rel="canonical" href="https://www.tabspace.kr/fr/technology.html">
+  <link rel="alternate" hreflang="ko" href="https://www.tabspace.kr/technology.html">
+  <link rel="alternate" hreflang="en" href="https://www.tabspace.kr/en/technology.html">
+  <link rel="alternate" hreflang="de" href="https://www.tabspace.kr/de/technology.html">
+  <link rel="alternate" hreflang="fr" href="https://www.tabspace.kr/fr/technology.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.tabspace.kr/en/technology.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TabSpace">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Technologie | TabSpace">
+  <meta property="og:description" content="Les techniques utilisées par TabSpace : Home Assistant et nos propres composants, Modbus, RS485, liaisons sans fil, réseau ZeroTier chiffré, matériel et firmware ESP32.">
+  <meta property="og:url" content="https://www.tabspace.kr/fr/technology.html">
+  <meta property="og:image" content="https://www.tabspace.kr/assets/img/og-image-fr.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TabSpace – surveiller et commander les installations existantes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Technologie | TabSpace">
+  <meta name="twitter:description" content="Les techniques utilisées par TabSpace : Home Assistant et nos propres composants, Modbus, RS485, liaisons sans fil, réseau ZeroTier chiffré, matériel et firmware ESP32.">
+  <meta name="twitter:image" content="https://www.tabspace.kr/assets/img/og-image-fr.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tabspace.kr/fr/technology.html","url":"https://www.tabspace.kr/fr/technology.html","name":"Technologie","description":"Les techniques utilisées par TabSpace : Home Assistant et nos propres composants, Modbus, RS485, liaisons sans fil, réseau ZeroTier chiffré, matériel et firmware ESP32.","inLanguage":"fr","isPartOf":{"@id":"https://www.tabspace.kr/fr/#website"},"publisher":{"@id":"https://www.tabspace.kr/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.tabspace.kr/fr/"},{"@type":"ListItem","position":2,"name":"Entreprise","item":"https://www.tabspace.kr/fr/about.html"},{"@type":"ListItem","position":3,"name":"Technologie","item":"https://www.tabspace.kr/fr/technology.html"}]}]}</script>
+  <!-- 테마: 첫 그리기 전에 정한다(깜빡임 방지). 선택은 shell.js 가 저장한다 -->
+  <script>(function(){var t;try{t=localStorage.getItem('ts-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <!-- 스타일·스크립트는 _src/ 원본을 tools/build 로 묶은 결과물이다. 이 파일도 빌드 결과물이므로 _src/pages/ 를 고친 뒤 `cd tools && npm run build` -->
+  <link rel="preload" href="../assets/fonts/outfit/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/dist/site.a4135952fa.css">
+</head>
+<body data-page="technology">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="topline">
+    <div class="inner">
+      <p class="svc">TabSpace relie les installations existantes, quel que soit le fabricant.</p>
+      <div class="lang-switch" role="group" aria-label="Langue"><a href="../technology.html" hreflang="ko" lang="ko"><span class="full">한국어</span><span class="code" aria-hidden="true">KO</span></a><a href="../en/technology.html" hreflang="en" lang="en"><span class="full">English</span><span class="code" aria-hidden="true">EN</span></a><a href="../de/technology.html" hreflang="de" lang="de"><span class="full">Deutsch</span><span class="code" aria-hidden="true">DE</span></a><a href="../fr/technology.html" hreflang="fr" lang="fr" aria-current="true"><span class="full">Français</span><span class="code" aria-hidden="true">FR</span></a></div>
+      <div class="theme-switch" role="group" aria-label="Thème de couleur">
+        <button type="button" data-theme-set="auto" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span class="full">Auto</span></button>
+        <button type="button" data-theme-set="light" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span class="full">Clair</span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="full">Sombre</span></button>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="inner branding">
+      <a class="logo" href="./index.html"><span class="mark" role="img" aria-label="TabSpace"></span><span class="tag">L’IoT pour les installations existantes</span></a>
+      <ul class="util">
+        <li><a href="https://github.com/tabspacekr" target="_blank" rel="noopener" title="S’ouvre dans une nouvelle fenêtre">GitHub <svg class="ico ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only">(nouvelle fenêtre)</span></a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <nav class="gnb-bar" aria-label="Menu principal">
+      <div class="inner">
+        <ul class="gnb">
+        <li>
+          <a class="gnb-main is-current" href="./about.html" aria-expanded="false">Entreprise</a>
+          <ul class="gnb-sub"><li><a href="./about.html">À propos</a></li><li><a href="./technology.html" aria-current="page">Technologie</a></li></ul>
+        </li>
+        <li>
+          <a class="gnb-main" href="./area-zeb.html" aria-expanded="false">Services</a>
+          <ul class="gnb-sub"><li><a href="./area-zeb.html">Gestion du bâtiment</a></li><li><a href="./area-embedded.html">Systèmes embarqués</a></li><li><a href="./reverse-engineering.html">Intégration d’équipements</a></li><li><a href="./product-development.html">Développement produit</a></li></ul>
+        </li>
+        <li>
+          <a class="gnb-main" href="./projects.html" aria-expanded="false">Références</a>
+          <ul class="gnb-sub"><li><a href="./projects.html">Références</a></li></ul>
+        </li>
+        <li>
+          <a class="gnb-main" href="./contact.html" aria-expanded="false">Contact</a>
+          <ul class="gnb-sub"><li><a href="./contact.html">Contact</a></li></ul>
+        </li>
+        </ul>
+        <button type="button" class="allmenu-btn" aria-expanded="false" aria-controls="allmenu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only">Ouvrir le menu</span></button>
+      </div>
+    </nav>
+    <div class="allmenu" id="allmenu" role="dialog" aria-modal="true" aria-labelledby="allmenuTitle" hidden>
+      <div class="allmenu-dim"></div>
+      <div class="allmenu-box">
+        <div class="allmenu-hd"><h2 id="allmenuTitle">Toutes les pages</h2><button type="button" class="allmenu-x"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Fermer le menu</span></button></div>
+        <div class="allmenu-grid">
+          <section>
+            <h3>Entreprise</h3>
+            <ul><li><a href="./about.html">À propos</a></li><li><a href="./technology.html" aria-current="page">Technologie</a></li></ul>
+          </section>
+          <section>
+            <h3>Services</h3>
+            <ul><li><a href="./area-zeb.html">Gestion du bâtiment</a></li><li><a href="./area-embedded.html">Systèmes embarqués</a></li><li><a href="./reverse-engineering.html">Intégration d’équipements</a></li><li><a href="./product-development.html">Développement produit</a></li></ul>
+          </section>
+          <section>
+            <h3>Références</h3>
+            <ul><li><a href="./projects.html">Références</a></li></ul>
+          </section>
+          <section>
+            <h3>Contact</h3>
+            <ul><li><a href="./contact.html">Contact</a></li></ul>
+          </section>
+          <section>
+            <h3>Informations légales</h3>
+            <ul><li><a href="./impressum.html">Mentions légales</a></li><li><a href="./privacy.html">Confidentialité</a></li></ul>
+          </section>
+          <section>
+            <h3>Liens</h3>
+            <ul><li><a href="https://github.com/tabspacekr" target="_blank" rel="noopener" title="S’ouvre dans une nouvelle fenêtre">GitHub <svg class="ico ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only">(nouvelle fenêtre)</span></a></li></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="subhead">
+    <div class="inner">
+      <ol class="crumb" aria-label="Vous êtes ici">
+        <li class="home"><a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>Accueil</a></li>
+        <li><a href="./about.html">Entreprise</a></li>
+        <li aria-current="page">Technologie</li>
+      </ol>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Sous-menu Entreprise"><div class="inner"><ul><li><a href="./about.html">À propos</a></li><li><a href="./technology.html" aria-current="page">Technologie</a></li></ul></div></nav>
+  <main id="main" tabindex="-1" class="page">
+<div class="inner page-head"><h1 class="page-title">Technologie</h1><p class="page-desc">Plateforme, réseau, cloud et matériel : de quoi se composent nos systèmes.</p></div>
+<div class="inner">
+  <section class="sec" aria-labelledby="featTitle">
+    <h2 class="sec-title" id="featTitle">L’essentiel</h2>
+    <p class="sec-desc">Nous intervenons nous-mêmes à tous les niveaux : plateforme, réseau, cloud et matériel.</p>
+    <ul class="cards">
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg></span>
+        <h3>Open source et modules maison</h3>
+        <p>Nous partons de Home Assistant, une plateforme IoT open source, et y ajoutons des composants que nous développons nous-mêmes. Nous pouvons ainsi maintenir un système et le faire évoluer sur le long terme.</p>
+      </li>
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r=".8"/></svg></span>
+        <h3>Communication filaire et sans fil</h3>
+        <p>Nous raccordons équipements, appareils et capteurs par TCP/IP, RS485, Modbus, Wi-Fi maillé, Zigbee, BLE, LoRa, RF, IR, SIP et MQTT. Modbus est le seul protocole de GTB (gestion technique du bâtiment) que nous ayons mis en œuvre à ce jour. Si vos équipements en utilisent un autre, indiquez-le dans votre demande.</p>
+      </li>
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Sécurité du réseau</h3>
+        <p>Nous exploitons notre propre réseau ZeroTier. Cette solution « zero trust » réunit les fonctions d’un VPN et d’un SD-WAN. Les appareils IoT disposent d’un réseau séparé, avec un chiffrement de bout en bout 256 bits.</p>
+      </li>
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/></svg></span>
+        <h3>Cloud</h3>
+        <p>Notre service cloud est hébergé à Séoul, dans le centre de données SL1 d’Equinix. Pour chaque projet en Europe, le lieu d’hébergement est fixé d’un commun accord.</p>
+      </li>
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></svg></span>
+        <h3>Matériel et firmware</h3>
+        <p>Nous concevons du matériel sans fil à basse consommation autour des SoC ESP32 et ESP8266. Nous adaptons le firmware Tasmota et écrivons aussi le nôtre. Ce matériel sert à la mesure, à la commande et à la communication.</p>
+      </li>
+      <li class="card">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span>
+        <h3>Modélisation 3D et boîtiers</h3>
+        <p>Nous modélisons les boîtiers et réalisons des échantillons sur imprimante 3D. Pour la série, nous faisons appel à des fabricants externes pour le moulage par injection.</p>
+      </li>
+    </ul>
+    <p class="notice" style="margin-top:32px">Nos appareils sont des versions destinées au marché coréen (KC). Ils ne sont actuellement proposés à la vente ni dans l’UE ni en Suisse. Nous développons les versions européennes projet par projet.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="stackTitle">
+    <h2 class="sec-title" id="stackTitle">Vue d’ensemble</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Plateforme</th><td>Home Assistant et composants développés en interne</td></tr>
+        <tr><th scope="row">Protocole de GTB</th><td>Modbus</td></tr>
+        <tr><th scope="row">Communication</th><td>TCP/IP · RS485 · Wi-Fi maillé · Zigbee · BLE · LoRa · RF · IR · SIP · MQTT · REST<span class="note">LoRa : notre matériel coréen utilise la bande des 920 MHz. Une version européenne (868 MHz) reste à concevoir.</span></td></tr>
+        <tr><th scope="row">Sécurité du réseau</th><td>Réseau ZeroTier exploité par TabSpace, chiffrement de bout en bout 256 bits</td></tr>
+        <tr><th scope="row">Cloud</th><td>Equinix SL1, Séoul<span class="note">Pour chaque projet en Europe, le lieu d’hébergement est fixé d’un commun accord.</span></td></tr>
+        <tr><th scope="row">Matériel et firmware</th><td>Conception à base de microcontrôleurs sans fil à basse consommation (SoC ESP32 et ESP8266), adaptation de Tasmota, firmware maison</td></tr>
+        <tr><th scope="row">Conception mécanique</th><td>Modélisation 3D, échantillons imprimés en 3D, moulage par injection sous-traité</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cta-box">
+    <div><h2>Est-ce compatible avec vos équipements ?</h2><p>Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment. Notre offre s’adresse exclusivement aux entreprises.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Nous contacter</a></div>
+  </div>
+</div>
+  </main>
+  <nav class="foot-quick" aria-label="Accès rapide">
+    <div class="inner">
+      <ul>
+        <li><a href="./contact.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Parler de votre projet</a></li>
+        <li><a href="./projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Références</a></li>
+      </ul>
+    </div>
+  </nav>
+  <footer class="site-footer">
+    <div class="inner">
+      <div class="foot-top">
+        <div>
+          <span class="foot-logo" role="img" aria-label="TabSpace"></span>
+          <address class="foot-info">
+            <span>TabSpace Co., Ltd.</span><span>405, 18 Maebongsan-ro, Mapo-gu, Séoul, République de Corée</span><br>
+            <span>Bureau (en journée, heure coréenne) <a href="tel:+827077805577">+82-70-7780-5577</a></span><br>
+            <span>Notre offre s’adresse exclusivement aux entreprises.</span>
+          </address>
+        </div>
+        <div class="foot-links">
+          <section>
+            <h2>Informations</h2>
+            <ul>
+              <li><a class="strong" href="./impressum.html">Mentions légales</a></li>
+              <li><a class="strong" href="./privacy.html">Confidentialité</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Liens</h2>
+            <ul>
+              <li><a href="https://github.com/tabspacekr" target="_blank" rel="noopener" title="S’ouvre dans une nouvelle fenêtre">TabSpace sur GitHub <svg class="ico ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only">(nouvelle fenêtre)</span></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p class="copyright">© 2021-<span id="current-year"></span> TabSpace. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <aside class="quickmenu" aria-label="Menu rapide">
+    <ul class="quickmenu-list" id="quickmenuList">
+      <li><a href="./contact.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a></li>
+      <li><a href="./projects.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Références</a></li>
+    </ul>
+    <button type="button" class="quickmenu-btn quickmenu-tog" aria-expanded="false" aria-controls="quickmenuList"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span class="sr-only">Ouvrir le menu rapide</span></button>
+    <button type="button" class="quickmenu-btn to-top"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg><span class="sr-only">Haut de page</span></button>
+  </aside>
+  <script defer src="../assets/dist/site.101d99ae0f.js"></script>
+</body>
+</html>

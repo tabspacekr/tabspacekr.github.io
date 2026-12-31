@@ -1,0 +1,204 @@
+{
+  "areas": [
+    {
+      "key": "area-zeb",
+      "menu": "Gebäudeautomation",
+      "icon": "./assets/img/buildings.png",
+      "description": "Energiemonitoring und Automation in Bestandsgebäuden nachrüsten: Verbrauch nach Anlage und Raum messen, Heizung, Kühlung, Lüftung und Beleuchtung nach Belegung steuern.",
+      "lead": "Energieverbrauch in Bestandsgebäuden messen und Heizung, Kühlung, Lüftung und Beleuchtung auf einem Bildschirm steuern, ohne funktionierende Anlagen auszutauschen.",
+      "intro": [
+        "In Bestandsgebäuden stammen Heizung, Kühlung, Lüftung und Beleuchtung oft von verschiedenen Herstellern und werden getrennt bedient. Der Gesamtverbrauch ist schwer zu überblicken, und in ungenutzten Räumen laufen die Anlagen weiter.",
+        "TabSpace ergänzt die vorhandenen Anlagen um Zähler, Sensoren und Relais und führt Messwerte und Steuerung in einer Webkonsole zusammen. Wir entwickeln diese Komponenten und die Software als Bestandteile eines Systems, das ein Systemintegrator plant und installiert. Unser Angebot richtet sich ausschließlich an Unternehmen."
+      ],
+      "issues": [
+        [
+          "In leeren Räumen laufen Heizung, Kühlung und Licht weiter",
+          "Sensoren und Stundenpläne liefern die Grundlage für eine Belegungsprognose. Leere Räume wechseln automatisch in den Energiesparbetrieb."
+        ],
+        [
+          "Es ist unklar, wo Energie verschwendet wird",
+          "Dashboards und Berichte zeigen den Verbrauch nach Anlage und Raum."
+        ],
+        [
+          "Jeder Hersteller hat seine eigene Bedienung",
+          "Anlagen verschiedener Hersteller werden auf einem Bildschirm überwacht und gesteuert."
+        ],
+        [
+          "Störungen fallen erst auf, wenn eine Anlage ausfällt",
+          "Die Anomalieerkennung hat das normale Betriebsverhalten gelernt und meldet Abweichungen frühzeitig."
+        ]
+      ],
+      "features": [
+        [
+          "pulse",
+          "Energiemessung",
+          "Stromzähler und Stromwandler erfassen den Verbrauch nach Anlage und Raum in Echtzeit."
+        ],
+        [
+          "badge",
+          "Betrieb nach Belegung",
+          "Heizung, Lüftung, Klima und Beleuchtung schalten sich nach Belegungsprognose und Zeitplan automatisch ein und aus."
+        ],
+        [
+          "grid",
+          "Klima, Licht und Lüftung gemeinsam",
+          "Anlagen verschiedener Hersteller werden auf einem Bildschirm gesteuert."
+        ],
+        [
+          "shield",
+          "Anomalieerkennung",
+          "Temperatur, Luftfeuchte, CO2, Belegung und Energie werden gemeinsam ausgewertet, um Abweichungen vom Normalbetrieb zu erkennen."
+        ],
+        [
+          "bulb",
+          "Solar- und Batteriemonitoring",
+          "Zeigt die Solarstromerzeugung und den Ladestand der Batterie und prognostiziert, wie sich der Ladestand entwickelt."
+        ],
+        [
+          "chart",
+          "Energieberichte",
+          "Tages- und Monatsberichte über den Verbrauch und die erzielten Einsparungen."
+        ]
+      ],
+      "tech": [
+        [
+          "Messung",
+          "Stromzähler, Stromwandler (CT) sowie Sensoren für Temperatur, Luftfeuchte und CO2"
+        ],
+        [
+          "Steuerung",
+          "Relais für Klimageräte und Beleuchtung, Infrarotsteuerung, Anbindung von Anlagen über Modbus"
+        ],
+        [
+          "Plattform",
+          "Eigenes Dashboard auf Basis einer quelloffenen IoT-Plattform, Cloud von TabSpace betrieben; bei Projekten in Europa wird der Hosting-Standort je Projekt vereinbart"
+        ],
+        [
+          "Auswertung",
+          "Anomalieerkennung durch unüberwachtes Lernen, Betrieb nach Belegungsprognose"
+        ]
+      ],
+      "related": [
+        [
+          "Anlagenintegration",
+          "Wie wir Anlagen anbinden, die nicht dokumentiert sind oder vom Hersteller nicht mehr unterstützt werden.",
+          "reverse-engineering.html"
+        ],
+        [
+          "Embedded-Systeme",
+          "Die Schalt-, Sensor- und Gateway-Module für Messung und Steuerung.",
+          "area-embedded.html"
+        ],
+        [
+          "Referenzen",
+          "Sechs Beispiele aus Korea, darunter Hochschulräume mit automatischem Energiemanagement.",
+          "projects.html"
+        ]
+      ],
+      "projectCategories": [],
+      "issuesTitle": "Probleme im Bestand und unsere Lösungen",
+      "featuresTitle": "Funktionen",
+      "featuresDesc": "Unsere Module sind Komponenten im System eines Integrators. Es sind Ausführungen für den koreanischen Markt (KC), die derzeit weder in der EU noch in der Schweiz zum Verkauf angeboten werden. Europäische Ausführungen entwickeln wir projektbezogen."
+    },
+    {
+      "key": "area-embedded",
+      "menu": "Embedded-Systeme",
+      "icon": "./assets/img/embedded_system.png",
+      "description": "Schalt-, Sensor- und Gateway-Module mit eigener Firmware, um vorhandene Anlagen aus der Ferne zu überwachen und zu steuern: vom Hardware-Entwurf mit ESP32 bis zum Fernupdate.",
+      "lead": "Kleine Steuermodule machen vorhandene Anlagen aus der Ferne zugänglich: schalten, auslesen und aktualisieren ohne Fahrt zum Standort.",
+      "intro": [
+        "In Fabriken, Läden und Gebäuden stehen noch viele Anlagen, die sich nicht aus der Ferne überwachen lassen. Nicht alle müssen ersetzt werden: Mit nachgerüsteten Sensoren und Relais und einer Netzwerkverbindung lassen sie sich aus der Ferne überwachen und steuern.",
+        "TabSpace entwirft eigene Hardware und Firmware mit stromsparenden Funk-MCUs und baut Steuermodule, die zu den Anlagen vor Ort passen. Wir entwickeln sie für Systemintegratoren und Produkthersteller. Unser Angebot richtet sich ausschließlich an Unternehmen."
+      ],
+      "issues": [
+        [
+          "Die Anlage ist zu alt für eine Fernsteuerung",
+          "Relais-, Kontakt- oder Sensormodule werden nachgerüstet. Damit lässt sich die vorhandene Anlage aus der Ferne steuern."
+        ],
+        [
+          "Schon kleine Störungen erfordern eine Anfahrt",
+          "Fernüberwachung und Fernupdates der Firmware (OTA) verringern die Zahl der Einsätze vor Ort."
+        ],
+        [
+          "Die Platine des Herstellers lässt sich nicht anpassen",
+          "Wir analysieren die Platine des Kunden und stellen sie auf eigene Firmware um, die auf seine Betriebsabläufe zugeschnitten ist."
+        ],
+        [
+          "Viele Geräte reagieren nur auf ihre Fernbedienung",
+          "Wir zeichnen Infrarotsignale auf und senden sie erneut. So lassen sich Klimageräte und andere Geräte automatisch steuern."
+        ]
+      ],
+      "features": [
+        [
+          "chip",
+          "Relais- und Kontaktsteuerung",
+          "Schaltet Technik mit Kontaktansteuerung aus der Ferne, etwa Stromversorgung, Ventile, Türen und Leuchtschilder."
+        ],
+        [
+          "pulse",
+          "Sensormodule",
+          "Messen und melden Zustände vor Ort, zum Beispiel Temperatur, Luftfeuchte, Stromverbrauch und offene Türen."
+        ],
+        [
+          "wifi",
+          "Infrarotsteuerung",
+          "Lernt die Signale von Fernbedienungen und steuert damit Klimageräte und Gebläsekonvektoren automatisch."
+        ],
+        [
+          "code",
+          "Gateway für kabelgebundene Anlagen",
+          "Bringt Daten von Anlagen mit industriellen Schnittstellen wie RS485 oder Modbus ins Netzwerk."
+        ],
+        [
+          "cloud",
+          "Fernupdates (OTA)",
+          "Aktualisieren die Firmware installierter Geräte ohne Einsatz vor Ort."
+        ],
+        [
+          "wrench",
+          "Eigene Firmware auf vorhandenen Platinen",
+          "Die vorhandene Steuerplatine bleibt in Betrieb und wird für die Abläufe des Kunden neu programmiert."
+        ]
+      ],
+      "tech": [
+        [
+          "MCU",
+          "Stromsparende Funk-MCUs auf Basis der SoCs ESP32 und ESP8266"
+        ],
+        [
+          "Firmware",
+          "Angepasste Tasmota-Firmware, eigene Firmware, Fernupdates (OTA)"
+        ],
+        [
+          "Kommunikation",
+          "WLAN, kabelgebundenes Ethernet, BLE, Zigbee, LoRa, Infrarot, RS485, Modbus. LoRa: Unsere koreanische Hardware nutzt das 920-MHz-Band; eine europäische Ausführung (868 MHz) muss erst entwickelt werden"
+        ],
+        [
+          "Gehäuse",
+          "3D-Modelle und Gehäuse aus dem 3D-Druck, Spritzguss bei externen Herstellern"
+        ]
+      ],
+      "related": [
+        [
+          "Produktentwicklung",
+          "Von Schaltung und Leiterplatte bis zu Firmware, Server und App, verkauft unter Ihrer Marke.",
+          "product-development.html"
+        ],
+        [
+          "Anlagenintegration",
+          "Projekte, in denen wir ermittelt haben, wie nicht dokumentierte Anlagen kommunizieren, und sie angebunden haben.",
+          "reverse-engineering.html"
+        ],
+        [
+          "Technologie",
+          "Plattform, Netzwerk, Cloud und Hardware im Überblick.",
+          "technology.html"
+        ]
+      ],
+      "projectCategories": [],
+      "issuesTitle": "Probleme vor Ort und unsere Lösungen",
+      "featuresTitle": "Funktionen",
+      "featuresDesc": "Die hier beschriebenen Geräte sind Ausführungen für den koreanischen Markt (KC). Sie werden derzeit weder in der EU noch in der Schweiz zum Verkauf angeboten. Europäische Ausführungen entwickeln wir projektbezogen."
+    }
+  ]
+}

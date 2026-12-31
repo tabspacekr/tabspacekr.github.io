@@ -7,9 +7,9 @@
  */
 
 // 차트 문구. 갱신 로직이 같은 이름으로 데이터셋을 찾으므로 여기 한 곳에만 둔다
-const VIZ_TEXT = document.documentElement.lang === 'en'
-  ? { locale: 'en-US', usage: 'Power use (kW)', predicted: 'Predicted use (kW)', temperature: 'Temperature (°C)', humidity: 'Humidity (%)', status: ['Normal', 'Warning', 'Offline'], countUnit: '', sectors: ['Unmanned stores', 'Commercial', 'Public sector'] }
-  : { locale: 'ko-KR', usage: '전력 소비 (kW)', predicted: '예측 소비 (kW)', temperature: '온도 (°C)', humidity: '습도 (%)', status: ['정상 작동', '경고', '오프라인'], countUnit: '개', sectors: ['무인매장', '상업시설', '공공영역'] };
+const VIZ_TEXT = document.documentElement.lang === 'ko'
+  ? { locale: 'ko-KR', usage: '전력 소비 (kW)', predicted: '예측 소비 (kW)', temperature: '온도 (°C)', humidity: '습도 (%)', status: ['정상 작동', '경고', '오프라인'], countUnit: '개', sectors: ['무인매장', '상업시설', '공공영역'] }
+  : { locale: 'en-US', usage: 'Power use (kW)', predicted: 'Predicted use (kW)', temperature: 'Temperature (°C)', humidity: 'Humidity (%)', status: ['Normal', 'Warning', 'Offline'], countUnit: '', sectors: ['Unmanned stores', 'Commercial', 'Public sector'] };
 
 class DataVisualization {
   constructor() {

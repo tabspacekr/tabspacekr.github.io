@@ -1,0 +1,60 @@
+<!--page {"key":"contact","title":"Contact","description":"Contactez TabSpace à Séoul par e-mail ou par téléphone. Envoyez la liste ou des photos de vos équipements à raccorder. Offre réservée aux entreprises.","lead":"Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment."}-->
+<div class="inner" id="Contact">
+  <section class="sec contact" aria-label="Coordonnées">
+    <figure class="contact-art">
+      <picture>
+        <source type="image/avif" srcset="./assets/img/illustrations/3d5-800.avif 1x, ./assets/img/illustrations/3d5-1600.avif 2x">
+        <source type="image/webp" srcset="./assets/img/illustrations/3d5-800.webp 1x, ./assets/img/illustrations/3d5-1600.webp 2x">
+        <img src="./assets/img/illustrations/3d5.png" width="800" height="924" alt="" loading="lazy" decoding="async">
+      </picture>
+    </figure>
+    <ul class="contact-list">
+      <li>
+        <span class="ic">{{icon:mail}}</span>
+        <div><h3>E-mail</h3>
+          <p>Si possible, écrivez-nous en anglais. Nous répondons en anglais aux messages rédigés en français ou en allemand.</p>
+          <!--
+            The email address is never left in the source as plain text.
+            It is restored and shown only when the visitor presses the button. (_src/js/contact-reveal.js)
+            To change the address, replace only the data-contact value below.
+          -->
+          <div class="contact-reveal" data-contact="HARSS0YhFwQWEhISEwRNDgY=">
+            <button type="button" class="btn secondary sm contact-reveal-btn">Afficher l’adresse e-mail</button>
+            <div class="contact-reveal-out" role="status" aria-live="polite" hidden></div>
+          </div>
+          <noscript><p>L’adresse e-mail ne peut pas être affichée car JavaScript est désactivé. Veuillez appeler le <a href="tel:+827077805577">+82-70-7780-5577</a>.</p></noscript>
+        </div>
+      </li>
+      <li>
+        <span class="ic">{{icon:phone}}</span>
+        <div><h3>Téléphone</h3>
+          <p>Bureau (en journée, heure coréenne) : <a href="tel:+827077805577">+82-70-7780-5577</a><br>
+          Service commercial (ligne directe) : <a href="tel:+821081787760">+82-10-8178-7760</a></p>
+          <p>Séoul a 8 heures d’avance sur l’heure d’Europe centrale, 7 heures en été. Quand il est 9 h à Paris ou à Genève, il est 17 h à Séoul en hiver et 16 h en été.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ic">{{icon:pin}}</span>
+        <div><h3>Adresse</h3><address>TabSpace Co., Ltd., 405, 18 Maebongsan-ro, Mapo-gu, Séoul, République de Corée</address></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="sendTitle">
+    <h2 class="sec-title" id="sendTitle">Que joindre à votre demande ?</h2>
+    <p class="sec-desc">Envoyez ce dont vous disposez. Vous pourrez compléter plus tard.</p>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Équipements</th><td>Type, fabricant, modèle et quantité</td></tr>
+        <tr><th scope="row">Photos</th><td>Plaque signalétique, panneau de commande, bornes et connecteurs</td></tr>
+        <tr><th scope="row">Documents</th><td>Manuels, schémas de câblage ou descriptions d’interface, si vous en avez</td></tr>
+        <tr><th scope="row">Système existant</th><td>Régulateurs, automates, passerelles ou logiciels auxquels les équipements sont reliés aujourd’hui, et interfaces connues, par exemple Modbus ou RS485</td></tr>
+        <tr><th scope="row">Objectif</th><td>Ce que vous souhaitez mesurer, surveiller ou commander</td></tr>
+        <tr><th scope="row">Site</th><td>Pays, type de bâtiment et nombre de sites</td></tr>
+        <tr><th scope="row">Autorisation</th><td>Indiquez si les équipements vous appartiennent ou si vous avez l’autorisation de les exploiter</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="notice">Notre offre s’adresse exclusivement aux entreprises, et non aux consommateurs.</p>
+</div>

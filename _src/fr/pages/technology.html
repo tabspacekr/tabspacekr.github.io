@@ -1,0 +1,60 @@
+<!--page {"key":"technology","title":"Technologie","description":"Les techniques utilisées par TabSpace : Home Assistant et nos propres composants, Modbus, RS485, liaisons sans fil, réseau ZeroTier chiffré, matériel et firmware ESP32.","lead":"Plateforme, réseau, cloud et matériel : de quoi se composent nos systèmes."}-->
+<div class="inner">
+  <section class="sec" aria-labelledby="featTitle">
+    <h2 class="sec-title" id="featTitle">L’essentiel</h2>
+    <p class="sec-desc">Nous intervenons nous-mêmes à tous les niveaux : plateforme, réseau, cloud et matériel.</p>
+    <ul class="cards">
+      <li class="card">
+        <span class="ic">{{icon:code}}</span>
+        <h3>Open source et modules maison</h3>
+        <p>Nous partons de Home Assistant, une plateforme IoT open source, et y ajoutons des composants que nous développons nous-mêmes. Nous pouvons ainsi maintenir un système et le faire évoluer sur le long terme.</p>
+      </li>
+      <li class="card">
+        <span class="ic">{{icon:wifi}}</span>
+        <h3>Communication filaire et sans fil</h3>
+        <p>Nous raccordons équipements, appareils et capteurs par TCP/IP, RS485, Modbus, Wi-Fi maillé, Zigbee, BLE, LoRa, RF, IR, SIP et MQTT. Modbus est le seul protocole de GTB (gestion technique du bâtiment) que nous ayons mis en œuvre à ce jour. Si vos équipements en utilisent un autre, indiquez-le dans votre demande.</p>
+      </li>
+      <li class="card">
+        <span class="ic">{{icon:shield}}</span>
+        <h3>Sécurité du réseau</h3>
+        <p>Nous exploitons notre propre réseau ZeroTier. Cette solution « zero trust » réunit les fonctions d’un VPN et d’un SD-WAN. Les appareils IoT disposent d’un réseau séparé, avec un chiffrement de bout en bout 256 bits.</p>
+      </li>
+      <li class="card">
+        <span class="ic">{{icon:cloud}}</span>
+        <h3>Cloud</h3>
+        <p>Notre service cloud est hébergé à Séoul, dans le centre de données SL1 d’Equinix. Pour chaque projet en Europe, le lieu d’hébergement est fixé d’un commun accord.</p>
+      </li>
+      <li class="card">
+        <span class="ic">{{icon:server}}</span>
+        <h3>Matériel et firmware</h3>
+        <p>Nous concevons du matériel sans fil à basse consommation autour des SoC ESP32 et ESP8266. Nous adaptons le firmware Tasmota et écrivons aussi le nôtre. Ce matériel sert à la mesure, à la commande et à la communication.</p>
+      </li>
+      <li class="card">
+        <span class="ic">{{icon:cube}}</span>
+        <h3>Modélisation 3D et boîtiers</h3>
+        <p>Nous modélisons les boîtiers et réalisons des échantillons sur imprimante 3D. Pour la série, nous faisons appel à des fabricants externes pour le moulage par injection.</p>
+      </li>
+    </ul>
+    <p class="notice" style="margin-top:32px">Nos appareils sont des versions destinées au marché coréen (KC). Ils ne sont actuellement proposés à la vente ni dans l’UE ni en Suisse. Nous développons les versions européennes projet par projet.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="stackTitle">
+    <h2 class="sec-title" id="stackTitle">Vue d’ensemble</h2>
+    <table class="info-table">
+      <tbody>
+        <tr><th scope="row">Plateforme</th><td>Home Assistant et composants développés en interne</td></tr>
+        <tr><th scope="row">Protocole de GTB</th><td>Modbus</td></tr>
+        <tr><th scope="row">Communication</th><td>TCP/IP · RS485 · Wi-Fi maillé · Zigbee · BLE · LoRa · RF · IR · SIP · MQTT · REST<span class="note">LoRa : notre matériel coréen utilise la bande des 920 MHz. Une version européenne (868 MHz) reste à concevoir.</span></td></tr>
+        <tr><th scope="row">Sécurité du réseau</th><td>Réseau ZeroTier exploité par TabSpace, chiffrement de bout en bout 256 bits</td></tr>
+        <tr><th scope="row">Cloud</th><td>Equinix SL1, Séoul<span class="note">Pour chaque projet en Europe, le lieu d’hébergement est fixé d’un commun accord.</span></td></tr>
+        <tr><th scope="row">Matériel et firmware</th><td>Conception à base de microcontrôleurs sans fil à basse consommation (SoC ESP32 et ESP8266), adaptation de Tasmota, firmware maison</td></tr>
+        <tr><th scope="row">Conception mécanique</th><td>Modélisation 3D, échantillons imprimés en 3D, moulage par injection sous-traité</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cta-box">
+    <div><h2>Est-ce compatible avec vos équipements ?</h2><p>Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment. Notre offre s’adresse exclusivement aux entreprises.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Nous contacter</a></div>
+  </div>
+</div>

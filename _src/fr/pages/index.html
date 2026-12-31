@@ -1,0 +1,107 @@
+<!--page {"key":"home","title":"Accueil","description":"TabSpace relie les équipements déjà installés dans les bâtiments, quel que soit le fabricant : comptage, capteurs, relais, passerelles et une seule console web.","lead":"Surveiller et commander les équipements déjà présents dans le bâtiment, quel que soit le fabricant."}-->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="inner">
+    <div>
+      <h1 id="heroTitle">Surveillez et commandez les équipements déjà en place</h1>
+      <p class="desc"><b>TabSpace</b> relie les équipements existants <b>de différents fabricants</b> sans les remplacer : comptage, capteurs, relais, passerelles et <b>une seule console web</b>. Nous travaillons comme partenaire de développement pour des intégrateurs et des entreprises qui vendent leurs propres produits.</p>
+      <div class="cta">
+        <a class="btn accent" href="./contact.html">Envoyer votre liste {{icon:arrow}}</a>
+        <a class="btn on-deep outline" href="./projects.html">Voir les références</a>
+      </div>
+      <dl class="hero-stats">
+        <div class="hero-stat"><dt>Projets en Corée</dt><dd>{{project-total}}</dd></div>
+        <div class="hero-stat"><dt>Expérience</dt><dd>5+ ans</dd></div>
+        <div class="hero-stat"><dt>Espaces de coworking</dt><dd>{{count:coworking}}</dd></div>
+        <div class="hero-stat"><dt>Installations sportives</dt><dd>{{count:sports}}</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art">
+      <picture>
+        <source type="image/avif" srcset="./assets/img/illustrations/3d2-600.avif 600w, ./assets/img/illustrations/3d2-800.avif 800w, ./assets/img/illustrations/3d2-1200.avif 1200w" sizes="(min-width: 1024px) 520px, 300px">
+        <source type="image/webp" srcset="./assets/img/illustrations/3d2-600.webp 600w, ./assets/img/illustrations/3d2-800.webp 800w, ./assets/img/illustrations/3d2-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 300px">
+        <img src="./assets/img/illustrations/3d2.png" width="800" height="925" alt="Illustration 3D d’une personne flottant entre une ampoule et un ordinateur portable" fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="introTitle">
+  <div class="inner">
+    <h2 class="sec-title center" id="introTitle">Nos services</h2>
+    <p class="sec-desc center">Pour les intégrateurs, les bureaux d’études et les fabricants, mais aussi pour les exploitants de plusieurs sites (salles de sport, espaces de coworking, commerces sans personnel) qui gèrent les accès et les équipements depuis un seul endroit.</p>
+    <ul class="cards c4">
+      <li class="card link">
+        <span class="ic">{{icon:building}}</span>
+        <h3>Gestion du bâtiment</h3>
+        <p>Comptage de l’énergie et commande automatique du chauffage, de la climatisation, de la ventilation et de l’éclairage, en rétrofit dans les bâtiments existants.</p>
+        <a class="btn-text more stretch" href="./area-zeb.html">En savoir plus {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="ic">{{icon:wrench}}</span>
+        <h3>Intégration d’équipements</h3>
+        <p>Des passerelles vers les équipements non documentés ou qui ne sont plus pris en charge par leur fabricant.</p>
+        <a class="btn-text more stretch" href="./reverse-engineering.html">En savoir plus {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="ic">{{icon:chip}}</span>
+        <h3>Systèmes embarqués</h3>
+        <p>Des modules relais, capteurs et passerelles, avec notre propre firmware, pour surveiller et commander les équipements à distance.</p>
+        <a class="btn-text more stretch" href="./area-embedded.html">En savoir plus {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="ic">{{icon:cube}}</span>
+        <h3>Développement produit</h3>
+        <p>Circuit, PCB, firmware, serveur et application pour votre produit, vendu sous votre marque.</p>
+        <a class="btn-text more stretch" href="./product-development.html">En savoir plus {{icon:arrow}}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="zone" aria-labelledby="partnerTitle">
+  <div class="inner">
+    <h2 class="sec-title center" id="partnerTitle">Comment se déroule la collaboration</h2>
+    <p class="sec-desc center">Le développement se fait à Séoul. L’installation et les interventions sur site restent à votre charge ou à celle de votre installateur local.</p>
+    <ol class="flow">
+      <li><span class="ic">{{icon:mail}}</span><div><b>Vous envoyez la liste des équipements</b><span>Ou des photos des plaques signalétiques et des raccordements</span></div></li>
+      <li><span class="ic">{{icon:pulse}}</span><div><b>Nous l’étudions</b><span>Le raccordement est-il possible, et de quelle façon ?</span></div></li>
+      <li><span class="ic">{{icon:code}}</span><div><b>Nous développons, vous vendez</b><span>Matériel, firmware, serveur et application sous votre marque</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="zone" aria-labelledby="refTitle" style="padding-top:0">
+  <div class="inner">
+    <h2 class="sec-title center" id="refTitle">Références</h2>
+    <p class="sec-desc center">À ce jour, tous nos projets ont été réalisés en Corée.</p>
+    <ul class="cards">
+      <li class="card link">
+        <span class="badge tag">Coworking</span>
+        <h3>FASTFIVE : {{count:coworking}} espaces d’un même exploitant</h3>
+        <p>Des projets IoT dans des espaces de coworking à Séoul et dans ses environs.</p>
+        <a class="btn-text more stretch" href="./projects.html#sitesTitle">En savoir plus {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="badge tag">CVC</span>
+        <h3>Une passerelle compatible pour la climatisation tertiaire</h3>
+        <p>Le système de supervision centralisée reconnaît notre appareil comme une passerelle.</p>
+        <a class="btn-text more stretch" href="./projects.html#techTitle">En savoir plus {{icon:arrow}}</a>
+      </li>
+      <li class="card link">
+        <span class="badge tag">Service arrêté</span>
+        <h3>Des serrures sans fil pour casiers remises en service</h3>
+        <p>Le fabricant avait arrêté son service. Les serrures fonctionnent désormais avec notre serveur de commande.</p>
+        <a class="btn-text more stretch" href="./projects.html#techTitle">En savoir plus {{icon:arrow}}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="zone" aria-label="Contact" style="padding-top:0">
+  <div class="inner">
+  <div class="cta-box">
+    <div><h2>Quels équipements souhaitez-vous raccorder ?</h2><p>Envoyez-nous la liste ou des photos de vos équipements. Nous vous dirons s’ils peuvent être raccordés, et comment. Notre offre s’adresse exclusivement aux entreprises.</p></div>
+    <div class="btns"><a class="btn accent" href="./contact.html">Nous contacter</a></div>
+  </div>
+  </div>
+</section>

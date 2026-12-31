@@ -6,6 +6,8 @@
 ```
 _src/pages/    페이지 본문. 첫 줄 <!--page {"key","title","description","lead"}--> 가 제목·설명·메뉴 위치를 정한다
 _src/en/       영어판 원고: pages/ · areas.json · projects.json · blog.json (빌드하면 en/ 아래에 같은 이름의 페이지가 나온다)
+_src/de/ · _src/fr/  독일어·프랑스어판 원고(유럽 고객용으로 고른 9쪽 + Impressum + 개인정보 안내). 두 언어의 페이지 구성은 같아야 한다.
+               메뉴·방문 통계·글꼴 차이는 i18n.mjs 의 EUROPE 에 있다. 방문 통계(GA)는 넣지 않는다
 _src/css/      site.css (디자인 토큰 + 컴포넌트, 라이트/다크)
 _src/js/       shell(메뉴·테마) → filters → 차트 → 챗봇 → 에너지 → 이메일 확인 → home-init 순서로 합쳐진다
 _src/fonts/    Unicons-home.woff2 (에너지 데모 아이콘 서브셋, 빌드 때 CSS 에 인라인)
@@ -37,7 +39,7 @@ npm ci                     # Node 22
 npm run build
 # 3) 확인
 npm run serve &            # https://127.0.0.1:8443 (GitHub Pages 흉내: HTTP/2, gzip, max-age=600)
-npm run regress            # 기능 회귀 검사 (두 언어 × 모바일·데스크톱). node perf/regress.js <주소> en 처럼 한 언어만 돌릴 수도 있다
+npm run regress            # 기능 회귀 검사 (네 언어 × 모바일·데스크톱). node perf/regress.js <주소> en 처럼 한 언어만 돌릴 수도 있다
 # 4) 루트 *.html, sitemap.xml, assets/dist 의 새 파일, _src 변경을 함께 커밋
 ```
 

@@ -9,7 +9,6 @@
   'use strict';
 
   var root = document.documentElement;
-  var EN = root.lang === 'en';
   var THEME_KEY = 'ts-theme';
   var QUICK_KEY = 'ts-quickmenu';
 
@@ -146,7 +145,7 @@
       var render = function () {
         list.hidden = !openState;
         tog.setAttribute('aria-expanded', String(openState));
-        tog.querySelector('.sr-only').textContent = openState ? (EN ? 'Close quick menu' : '빠른 메뉴 접기') : (EN ? 'Open quick menu' : '빠른 메뉴 펴기');
+        tog.querySelector('.sr-only').textContent = openState ? TS_TEXT.quickClose : TS_TEXT.quickOpen;
       };
       render();
       tog.addEventListener('click', function () {

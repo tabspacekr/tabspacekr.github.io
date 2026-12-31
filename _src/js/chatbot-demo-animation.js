@@ -68,7 +68,7 @@ class ChatbotDemoAnimation {
    */
   loadScenarios() {
     if (!this.scenariosPromise) {
-      this.scenariosPromise = fetch(document.documentElement.lang === 'en' ? '../data/chatbot-scenarios.en.json' : './data/chatbot-scenarios.json')
+      this.scenariosPromise = fetch(TS_TEXT.base + (document.documentElement.lang === 'ko' ? 'data/chatbot-scenarios.json' : 'data/chatbot-scenarios.en.json'))
         .then(response => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
           return response.json();

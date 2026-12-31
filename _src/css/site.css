@@ -5,6 +5,8 @@
 
 @font-face { font-family: 'ATOZ'; src: url("../fonts/atoz/atoz-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'ATOZ'; src: url("../fonts/atoz/atoz-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* 독일어·프랑스어판: 에이투지체에 없는 글자(ä ß é …)가 많아 라틴 글꼴을 따로 쓴다. 범위를 넓히려면 assets/fonts/outfit 의 서브셋도 다시 만든다 */
+@font-face { font-family: 'Outfit'; src: url("../fonts/outfit/outfit-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+20-7E, U+A0-FF, U+152-153, U+178, U+1E9E, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122, U+2190-2193, U+2212; }
 /* Unicons: 에너지 관리 데모가 쓰는 글리프만 담은 서브셋(빌드 때 data URI 로 인라인) */
 @font-face { font-family: "Unicons"; font-display: block; src: url("../../_src/fonts/Unicons-home.woff2") format("woff2"); }
 
@@ -180,10 +182,15 @@ button { font: inherit; color: inherit; }
 .topline .svc { font: 400 var(--fs-xsmall) var(--font-sans); color: var(--ink-muted); letter-spacing: -0.02em; }
 .lang-switch, .theme-switch { display: inline-flex; border: 1px solid var(--hairline); border-radius: var(--r-sm); background: var(--surface); padding: 2px; }
 .lang-switch { margin-left: auto; }
+.lang-switch a { position: relative; }
 .lang-switch a, .theme-switch button { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: none; font: 400 var(--fs-xsmall) var(--font-sans); color: var(--ink-muted); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.lang-switch .code, .theme-switch .ico { display: none; }
 .lang-switch a[aria-current], .theme-switch button[aria-pressed="true"] { background: var(--surface-active); color: var(--ink-primary); font-weight: 700; }
 @media (max-width: 767px) { .topline .svc { display: none; } .topline .inner { justify-content: flex-end; } }
 @media (max-width: 480px) { .topline .inner { gap: 8px; } .lang-switch a, .theme-switch button { padding: 0 8px; } }
+/* 언어 이름 네 개는 좁은 화면에 들어가지 않는다: 1199px 이하는 KO·EN·DE·FR, 480px 이하는 테마도 아이콘으로 보인다(이름은 화면 낭독기가 읽는다) */
+@media (max-width: 1199px) { .lang-switch .code { display: inline; } .lang-switch .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 480px) { .theme-switch .ico { display: block; width: 18px; height: 18px; } .theme-switch .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 .site-header { background: var(--void); position: relative; z-index: 60; }
 .branding { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 96px; }
@@ -719,19 +726,28 @@ html.lightbox-open { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #energy-feature-icon.fade-in { opacity: 1 !important; }   /* 등장 애니메이션 없이도 아이콘이 보이게 */
 }
-/* 영어판: CSS 가 넣는 배지 문구와, 단어 길이가 달라 좁은 칸에서 끊기는 곳 */
-:lang(en) .issue .q::before { content: "Issue"; }
-:lang(en) .issue .a::before { content: "Solution"; }
-:lang(en) .kpi dd small { white-space: nowrap; margin-left: 0; }
-:lang(en) .stat { padding-inline: 6px; }
+/* 한국어가 아닌 판: CSS 가 넣는 배지 문구와, 단어 길이가 달라 좁은 칸에서 끊기는 곳 */
+html:not(:lang(ko)) .issue .q::before { content: "Issue"; }
+html:not(:lang(ko)) .issue .a::before { content: "Solution"; }
+html:lang(de) .issue .q::before { content: "Problem"; }
+html:lang(fr) .issue .q::before { content: "Problème"; }
+html:lang(de) .issue .a::before { content: "Lösung"; }
+html:lang(de), html:lang(fr) { --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html:not(:lang(fr)) .lang-switch a[lang="fr"] { --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }   /* 에이투지체에 ç 가 없다 */
+@media (max-width: 1199px) { html:lang(de) .cards.c4, html:lang(fr) .cards.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { html:lang(de) .cards.c4, html:lang(fr) .cards.c4 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { html:lang(de) .btn, html:lang(fr) .btn { white-space: normal; } }
+html:lang(de) :is(h1, h2, h3, .card b, .flow b), html:lang(fr) :is(h1, h2, h3, .card b, .flow b) { hyphens: auto; }
+html:not(:lang(ko)) .kpi dd small { white-space: nowrap; margin-left: 0; }
+html:not(:lang(ko)) .stat { padding-inline: 6px; }
 @media (max-width: 480px) {
-  :lang(en) .kpi dd:not(.kpi-note) { font-size: var(--fs-heading-large); }
-  :lang(en) .tile { padding: 14px 10px; }
-  :lang(en) .tile b { font-size: var(--fs-medium); }
-  :lang(en) .proj h3 { hyphens: auto; }
+  html:not(:lang(ko)) .kpi dd:not(.kpi-note) { font-size: var(--fs-heading-large); }
+  html:not(:lang(ko)) .tile { padding: 14px 10px; }
+  html:not(:lang(ko)) .tile b { font-size: var(--fs-medium); }
+  html:not(:lang(ko)) .proj h3 { hyphens: auto; }
 }
 @media (min-width: 768px) {
-  :lang(en) .board li .tit { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  html:not(:lang(ko)) .board li .tit { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 }
 @media print {
   .topline, .site-header, .gnb-bar, .subhead, .foot-quick, .quickmenu { display: none !important; }

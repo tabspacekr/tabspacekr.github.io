@@ -13,10 +13,9 @@
 (function () {
   'use strict';
 
-  var EN = document.documentElement.lang === 'en';
-  var COPY = EN ? 'Copy' : '복사';
-  var COPIED = EN ? 'Copied' : '복사됨';
-  var MANUAL = EN ? 'Please copy it manually' : '직접 복사해 주세요';
+  var COPY = TS_TEXT.copy;
+  var COPIED = TS_TEXT.copied;
+  var MANUAL = TS_TEXT.copyManual;
 
   var KEY = 'tabspace';
 

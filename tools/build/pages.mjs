@@ -19,10 +19,14 @@ export function useLang(lang) {
   if (!STRINGS[lang]) throw new Error(`모르는 언어: ${lang}`);
   T = STRINGS[lang];
 }
+// 언어마다 있는 페이지가 다르다(독일어·프랑스어판은 고른 페이지만). build.mjs 가 원고를 읽은 뒤 알려 준다
+const pageKeys = {};
+export function registerPages(lang, keys) { pageKeys[lang] = new Set(keys); }
+const has = (key, lang = T.lang) => pageKeys[lang].has(key);
 const siteRoot = () => `${ORIGIN}/${T.prefix}`;
 const pageUrl = (key, prefix = T.prefix) => `${ORIGIN}/${prefix}${key === 'home' ? '' : outName(key)}`;
 // 같은 페이지의 다른 언어 주소(404 는 GitHub Pages 가 루트 것만 쓰므로 한국어만 있다)
-export const alternates = (key) => (key === '404' ? [] : LANGS.map((l) => ({ lang: l, url: pageUrl(key, STRINGS[l].prefix) })));
+export const alternates = (key) => (key === '404' ? [] : LANGS.filter((l) => has(key, l)).map((l) => ({ lang: l, url: pageUrl(key, STRINGS[l].prefix) })));
 
 // 메인 메뉴 묶음: [묶음 키, [화면 키…]]. 이름은 i18n.mjs, 주소는 <화면 키>.html 또는 LINKS(바깥 주소는 새 창)
 const GROUP_KEYS = [
@@ -36,11 +40,12 @@ const EXTRA_GROUP_KEYS = [
   ['policy', ['email-policy']],
   ['links', ['blog', 'store', 'github']],
 ];
+// 언어별로 다른 메뉴 구성은 i18n.mjs 의 nav·extraNav 에 둔다
 const LINKS = { blog: 'https://blog.naver.com/tabspacekr', store: 'https://smartstore.naver.com/tabspace', github: 'https://github.com/tabspacekr' };
 // [묶음 이름, [[화면 키, 이름, 주소]…]]
 const named = (groups) => groups.map(([g, keys]) => [T.groups[g], keys.map((k) => [k, T.menu[k], LINKS[k] || outName(k)])]);
-const GROUPS = () => named(GROUP_KEYS);
-const ALL_GROUPS = () => named(GROUP_KEYS.concat(EXTRA_GROUP_KEYS));
+const GROUPS = () => named(T.nav || GROUP_KEYS);
+const ALL_GROUPS = () => named((T.nav || GROUP_KEYS).concat(T.extraNav || EXTRA_GROUP_KEYS));
 
 // 선 아이콘(24px, stroke=currentColor). 장식용이라 aria-hidden.
 const ICONS = {
@@ -69,6 +74,9 @@ const ICONS = {
   server: '<rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
   badge: '<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/>',
+  auto: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+  dark: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   up: '<path d="M6 15l6-6 6 6"/>',
@@ -89,8 +97,8 @@ const link = (href, label, current, extraAttr = '') =>
 const groupOf = (key) => ALL_GROUPS().find(([, items]) => items.some(([k]) => k === key));
 
 /* ── 머리 ── */
-// 언어 선택: 같은 페이지의 각 언어판(404 는 첫 화면). 지금 언어는 선택된 상태로 보인다
-const langLinks = (key) => LANGS.map((l) => `<a href="${T.prefix ? '../' : './'}${STRINGS[l].prefix}${outName(key === '404' ? 'home' : key)}" hreflang="${l}" lang="${l}"${l === T.lang ? ' aria-current="true"' : ''}>${STRINGS[l].langName}</a>`).join('');
+// 언어 선택: 같은 페이지의 각 언어판(그 언어에 없는 페이지와 404 는 첫 화면). 지금 언어는 선택된 상태로 보인다. 좁은 화면은 KO·EN·DE·FR 만 보인다(site.css)
+const langLinks = (key) => LANGS.map((l) => `<a href="${T.prefix ? '../' : './'}${STRINGS[l].prefix}${outName(key !== '404' && has(key, l) ? key : 'home')}" hreflang="${l}" lang="${l}"${l === T.lang ? ' aria-current="true"' : ''}><span class="full">${STRINGS[l].langName}</span><span class="code" aria-hidden="true">${l.toUpperCase()}</span></a>`).join('');
 function renderHeader(key) {
   const current = groupOf(key);
   const gnb = GROUPS().map(([name, items]) => {
@@ -112,9 +120,9 @@ function renderHeader(key) {
       <p class="svc">${T.topline}</p>
       <div class="lang-switch" role="group" aria-label="${T.langGroup}">${langLinks(key)}</div>
       <div class="theme-switch" role="group" aria-label="${T.theme.group}">
-        <button type="button" data-theme-set="auto" aria-pressed="true">${T.theme.auto}</button>
-        <button type="button" data-theme-set="light" aria-pressed="false">${T.theme.light}</button>
-        <button type="button" data-theme-set="dark" aria-pressed="false">${T.theme.dark}</button>
+        <button type="button" data-theme-set="auto" aria-pressed="true">${icon('auto')}<span class="full">${T.theme.auto}</span></button>
+        <button type="button" data-theme-set="light" aria-pressed="false">${icon('light')}<span class="full">${T.theme.light}</span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">${icon('dark')}<span class="full">${T.theme.dark}</span></button>
       </div>
     </div>
   </div>
@@ -122,9 +130,10 @@ function renderHeader(key) {
     <div class="inner branding">
       <a class="logo" href="./index.html"><span class="mark" role="img" aria-label="${T.logoLabel}"></span><span class="tag">${T.logoTag}</span></a>
       <ul class="util">
-        <li>${link(LINKS.blog, T.menu.blog)}</li>
+${T.koreanLinks ? `        <li>${link(LINKS.blog, T.menu.blog)}</li>
         <li>${link(LINKS.store, T.storeShort)}</li>
-        <li>${link('contact.html', T.menu.contact, key === 'contact')}</li>
+` : `        <li>${link(LINKS.github, T.menu.github)}</li>
+`}        <li>${link('contact.html', T.menu.contact, key === 'contact')}</li>
       </ul>
     </div>
     <nav class="gnb-bar" aria-label="${T.mainNav}">
@@ -159,8 +168,7 @@ function renderSubhead(key, title) {
     <div class="inner">
       <ol class="crumb" aria-label="${T.crumb}">
         <li class="home"><a href="./index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>${T.home}</a></li>
-        <li><a href="./${items[0][2]}">${esc(name)}</a></li>
-        <li aria-current="page">${esc(title)}</li>
+${items.length > 1 ? `        <li><a href="./${items[0][2]}">${esc(name)}</a></li>\n` : ''}        <li aria-current="page">${esc(title)}</li>
       </ol>
     </div>
   </div>
@@ -174,9 +182,9 @@ function renderFooter() {
       <ul>
         <li><a href="./contact.html">${icon('mail')}${T.foot.inquiry}</a></li>
         <li><a href="./projects.html">${icon('grid')}${T.foot.work}</a></li>
-        <li><a href="https://blog.naver.com/tabspacekr"${newWin()}>${icon('book')}${T.menu.blog}${newMark('https://')}</a></li>
+${T.koreanLinks ? `        <li><a href="https://blog.naver.com/tabspacekr"${newWin()}>${icon('book')}${T.menu.blog}${newMark('https://')}</a></li>
         <li><a href="https://smartstore.naver.com/tabspace"${newWin()}>${icon('bag')}${T.storeShort}${newMark('https://')}</a></li>
-      </ul>
+` : ''}      </ul>
     </div>
   </nav>
   <footer class="site-footer">
@@ -186,7 +194,7 @@ function renderFooter() {
           <span class="foot-logo" role="img" aria-label="${T.logoLabel}"></span>
           <address class="foot-info">
             <span>${T.foot.company}</span><span>${T.foot.address}</span><br>
-            <span>${T.foot.main} <a href="tel:${T.foot.mainTel}">${T.foot.mainNo}</a></span><span>${T.foot.office} <a href="tel:${T.foot.officeTel}">${T.foot.officeNo}</a></span><br>
+            ${T.foot.main ? `<span>${T.foot.main} <a href="tel:${T.foot.mainTel}">${T.foot.mainNo}</a></span>` : ''}<span>${T.foot.office} <a href="tel:${T.foot.officeTel}">${T.foot.officeNo}</a></span><br>
             <span>${T.foot.registration}</span>
           </address>
         </div>
@@ -194,25 +202,27 @@ function renderFooter() {
           <section>
             <h2>${T.foot.guide}</h2>
             <ul>
-              <li><a class="strong" href="./email-policy.html">${T.menu['email-policy']}</a></li>
+${T.koreanLinks ? `              <li><a class="strong" href="./email-policy.html">${T.menu['email-policy']}</a></li>
               <li><a href="./about.html#registrations">${T.foot.registrations}</a></li>
-              <li><a href="./contact.html">${T.menu.contact}</a></li>
+` : `              <li><a class="strong" href="./impressum.html">${T.menu.impressum}</a></li>
+              <li><a class="strong" href="./privacy.html">${T.menu.privacy}</a></li>
+`}              <li><a href="./contact.html">${T.menu.contact}</a></li>
             </ul>
           </section>
           <section>
             <h2>${T.foot.links}</h2>
             <ul>
-              <li><a href="https://blog.naver.com/tabspacekr"${newWin()}>${T.foot.blog}${newMark('https://')}</a></li>
+${T.koreanLinks ? `              <li><a href="https://blog.naver.com/tabspacekr"${newWin()}>${T.foot.blog}${newMark('https://')}</a></li>
               <li><a href="https://smartstore.naver.com/tabspace"${newWin()}>${T.foot.store}${newMark('https://')}</a></li>
-              <li><a href="https://github.com/tabspacekr"${newWin()}>${T.foot.github}${newMark('https://')}</a></li>
+` : ''}              <li><a href="https://github.com/tabspacekr"${newWin()}>${T.foot.github}${newMark('https://')}</a></li>
             </ul>
           </section>
         </div>
       </div>
       <div class="foot-bottom">
-        ${T.foot.emailComment}
+${T.foot.email ? `        ${T.foot.emailComment}
         <p class="email-collect-refusal">${T.foot.email}</p>
-        <p class="copyright">© 2021-<span id="current-year"></span> TabSpace. All rights reserved.</p>
+` : ''}        <p class="copyright">© 2021-<span id="current-year"></span> TabSpace. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -220,9 +230,9 @@ function renderFooter() {
     <ul class="quickmenu-list" id="quickmenuList">
       <li><a href="./contact.html">${icon('mail')}${T.quick.inquiry}</a></li>
       <li><a href="./projects.html">${icon('grid')}${T.quick.work}</a></li>
-      <li><a href="./live-demo.html">${icon('pulse')}${T.quick.demo}</a></li>
+${T.koreanLinks ? `      <li><a href="./live-demo.html">${icon('pulse')}${T.quick.demo}</a></li>
       <li><a href="https://blog.naver.com/tabspacekr"${newWin()}>${icon('book')}${T.quick.blog}<span class="sr-only">${T.newWindow}</span></a></li>
-    </ul>
+` : ''}    </ul>
     <button type="button" class="quickmenu-btn quickmenu-tog" aria-expanded="false" aria-controls="quickmenuList">${icon('grid')}<span class="sr-only">${T.quick.open}</span></button>
     <button type="button" class="quickmenu-btn to-top">${icon('up')}<span class="sr-only">${T.quick.top}</span></button>
   </aside>`;
@@ -238,9 +248,9 @@ const org = () => ({
   url: siteRoot(),
   logo: `${ORIGIN}/assets/img/favicon-192.png`,
   description: T.orgDescription,
-  telephone: '+82-507-1399-7864',
+  telephone: T.foot.mainNo || T.foot.officeNo,
   address: T.address,
-  sameAs: Object.values(LINKS),
+  sameAs: T.koreanLinks ? Object.values(LINKS) : [LINKS.github],
 });
 const ORG_REF = { '@id': `${ORIGIN}/#organization` };
 function jsonLd(meta, url) {
@@ -250,7 +260,7 @@ function jsonLd(meta, url) {
   }
   const group = groupOf(meta.key);
   const crumbs = [[T.home, siteRoot()]];
-  if (group) crumbs.push([group[0], pageUrl(group[1][0][0])]);
+  if (group && group[1].length > 1) crumbs.push([group[0], pageUrl(group[1][0][0])]);
   crumbs.push([meta.title, url]);
   const service = meta.service
     ? [{ '@type': 'Service', '@id': `${url}#service`, name: meta.title, serviceType: meta.title, description: meta.description, provider: ORG_REF, areaServed: { '@type': 'Country', name: 'KR' } }]
@@ -286,10 +296,11 @@ function renderSeo(meta, url, fullTitle) {
 }
 
 /* ── <head> ── */
-// 검색엔진에 두 언어 페이지가 짝임을 알린다. 맞는 언어가 없는 방문자(x-default)는 영어로 보낸다
+// 검색엔진에 각 언어판이 짝임을 알린다. 맞는 언어가 없는 방문자(x-default)는 영어로 보낸다(영어판에 없는 페이지는 생략)
 function hreflangLinks(key) {
   const alts = alternates(key);
-  return alts.concat({ lang: 'x-default', url: alts.find((a) => a.lang === 'en').url })
+  const en = alts.find((a) => a.lang === 'en');
+  return alts.concat(en ? { lang: 'x-default', url: en.url } : [])
     .map((a) => `<link rel="alternate" hreflang="${a.lang}" href="${a.url}">`).join('\n  ');
 }
 function renderHead(meta, refs) {
@@ -311,15 +322,15 @@ function renderHead(meta, refs) {
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
   <!-- 스타일·스크립트는 _src/ 원본을 tools/build 로 묶은 결과물이다. 이 파일도 빌드 결과물이므로 _src/pages/ 를 고친 뒤 \`cd tools && npm run build\` -->
-  <link rel="preload" href="./assets/fonts/atoz/atoz-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/atoz/atoz-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/dist/${refs.css}">
+${T.fonts.map((f) => `  <link rel="preload" href="./assets/fonts/${f}" as="font" type="font/woff2" crossorigin>\n`).join('')}  <link rel="stylesheet" href="./assets/dist/${refs.css}">${T.analytics ? ANALYTICS : ''}`;
+}
+// 독일은 동의 없는 방문 통계를 금지하므로(TDDDG 25조) 독일어·프랑스어판에는 넣지 않는다(i18n.mjs 의 analytics)
+const ANALYTICS = `
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>
   <!-- 실사용자 측정(RUM): 첫 화면 제목이 실제로 보인 시점. 전송은 body 끝 web-vitals 스크립트가 한다 -->
   <script>(function p(){var h=document.querySelector('main h1');if(h&&parseFloat(getComputedStyle(h).opacity)>=0.99){window.__heroVisible=Math.round(performance.now());return;}if(performance.now()<15000)requestAnimationFrame(p);})();</script>`;
-}
 
 const RUM = `<script type="module">
     const report = async () => {
@@ -423,7 +434,7 @@ function areaShot(dir, name, big, alt, title, desc) {
           <img src="${sm}.jpg" width="600" height="375" alt="${esc(alt)}" loading="lazy" decoding="async"></picture><span class="sr-only">${T.enlargeSr}</span></a>
           <figcaption><b>${esc(title)}</b><span>${esc(desc)}</span></figcaption></figure></li>`;
 }
-// 영어 원고 폴더: _src/en/… (한국어는 _src/ 와 data/)
+// 언어별 원고 폴더: _src/en/ · _src/de/ · _src/fr/ (한국어는 _src/ 와 data/)
 const langDir = () => (T.lang === 'ko' ? [] : [T.lang]);
 const readJson = (...p) => JSON.parse(fs.readFileSync(path.join(...p), 'utf8'));
 export function areaPages(root, data) {
@@ -524,7 +535,7 @@ export function parsePage(src, file) {
   return { meta, body: src.slice(m[0].length) };
 }
 
-// en/ 아래 페이지는 한 단계 깊으므로 공용 파일(assets·data) 경로만 ../ 로 바꾼다. 페이지끼리의 ./x.html 은 그대로 맞는다
+// en/ 같은 언어 폴더 아래 페이지는 한 단계 깊으므로 공용 파일(assets·data) 경로만 ../ 로 바꾼다. 페이지끼리의 ./x.html 은 그대로 맞는다
 // 본문의 국내 전화 링크(tel:0…)도 해외에서 걸리도록 국가번호로 바꾼다
 const rebase = (html) => (T.prefix ? html.replace(/(?<![\w.])\.\/(assets|data)\//g, '../$1/').replace(/href="tel:0/g, 'href="tel:+82') : html);
 export const renderPage = (...args) => rebase(render(...args));
@@ -557,8 +568,7 @@ ${pageHead}${content.trim()}
   </main>
   ${renderFooter()}
   <script defer src="./assets/dist/${refs.js}"></script>
-  ${RUM}
-</body>
+${T.analytics ? `  ${RUM}\n` : ''}</body>
 </html>
 `;
 }
@@ -574,13 +584,14 @@ function overlay(list, over, idOf, file) {
 export function loadData(root) {
   const projects = readJson(root, 'data', 'projects.json');
   const blog = readJson(root, 'data', 'blog.json');
-  if (T.lang === 'ko') return { projects, blog };
+  // 독일어·프랑스어판은 77건 목록을 옮기지 않고 건수만 쓴다
+  if (T.lang === 'ko' || !T.fullData) return { projects, blog };
   const own = (f) => readJson(root, '_src', T.lang, f);
   const [p, b] = ['projects.json', 'blog.json'].map(own);
   const byId = (x) => x.id;
   return {
-    projects: { categories: p.categories, projects: overlay(projects.projects, p.projects, byId, '_src/en/projects.json') },
-    blog: { categories: b.categories, posts: overlay(blog.posts, b.posts, byId, '_src/en/blog.json') },
+    projects: { categories: p.categories, projects: overlay(projects.projects, p.projects, byId, `_src/${T.lang}/projects.json`) },
+    blog: { categories: b.categories, posts: overlay(blog.posts, b.posts, byId, `_src/${T.lang}/blog.json`) },
   };
 }
 

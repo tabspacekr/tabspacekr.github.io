@@ -9,19 +9,23 @@ const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'projects.js
 const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'blog.json'), 'utf8')).posts;
 const PAGES = ['index', 'about', 'technology', 'business', 'area-zeb', 'area-smart-city', 'area-smart-farm', 'area-embedded', 'area-unmanned', 'solutions', 'product-development', 'reverse-engineering', 'projects', 'live-demo', 'insights', 'contact', 'email-policy'];
 
-// 언어마다 같은 검사를 돌린다. 영어 페이지는 en/ 아래에 같은 파일 이름으로 있다
-const LANGS = { ko: '', en: 'en/' };
+// 언어마다 같은 검사를 돌린다. 다른 언어 페이지는 en/ 같은 언어 폴더에 같은 파일 이름으로 있다
+const LANGS = { ko: '', en: 'en/', de: 'de/', fr: 'fr/' };
+// 독일어·프랑스어판은 유럽 고객용으로 고른 페이지만 있다. 없는 페이지로 가는 언어 버튼은 그 언어의 첫 화면을 연다
+const EUROPE_PAGES = ['index', 'about', 'technology', 'area-zeb', 'area-embedded', 'reverse-engineering', 'product-development', 'projects', 'contact', 'impressum', 'privacy'];
+const pagesOf = (lang) => (lang === 'de' || lang === 'fr' ? EUROPE_PAGES : PAGES);
 
 async function check(browser, profile, lang) {
   const base = origin + LANGS[lang];
+  const europe = lang === 'de' || lang === 'fr';
   const out = [];
   const ok = (name, pass, detail = '') => out.push({ profile: `${lang} ${profile}`, name, pass: !!pass, detail });
   const ctx = await browser.newContext(PROFILES[profile]);
   await ctx.route(/google-analytics\.com\/g\/collect/, r => r.abort());
   if (process.env.OFFLINE) await ctx.route(u => u.hostname !== '127.0.0.1', r => r.fulfill({ status: 200, body: '' }));
-  const errors = [], bad = [], uniconsReqs = [];
+  const errors = [], bad = [], uniconsReqs = [], outside = [];
   const watch = (page) => {
-    page.on('request', r => { if (/Unicons\.woff2?$/.test(r.url())) uniconsReqs.push(r.url()); });
+    page.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(origin)) outside.push(r.url()); if (/Unicons\.woff2?$/.test(r.url())) uniconsReqs.push(r.url()); });
     page.on('pageerror', e => errors.push(`${page.url()} ${String(e).slice(0, 200)}`));
     page.on('console', m => { if (m.type() === 'error' && !/collect/.test(m.location().url || '')) errors.push(m.text().slice(0, 200) + ' @ ' + (m.location().url || '')); });
     page.on('response', r => { if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`); });
@@ -45,21 +49,22 @@ async function check(browser, profile, lang) {
   }, sel);
 
   // 1) 모든 메뉴 페이지: 제목 표시·가로 넘침 없음·공용 머리/푸터·폰트
-  for (const name of PAGES) {
+  for (const name of pagesOf(lang)) {
     await open(name);
     const layoutOk = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     ok(`${name}: 제목 표시`, await visible('main h1'));
     ok(`${name}: 가로 넘침 없음`, layoutOk);
-    ok(`${name}: 공용 머리·푸터`, await page.evaluate(() => !!document.querySelector('.site-header .gnb-bar') && !!document.querySelector('.site-footer .email-collect-refusal')));
-    ok(`${name}: 언어 표시·전환`, await page.evaluate(([l, n]) => {
-      const [ko, en] = document.querySelectorAll('.lang-switch a');
+    ok(`${name}: 공용 머리·푸터`, await page.evaluate(e => !!document.querySelector('.site-header .gnb-bar') && !!document.querySelector(e ? '.site-footer a[href="./impressum.html"]' : '.site-footer .email-collect-refusal'), europe));
+    ok(`${name}: 언어 표시·전환`, await page.evaluate(([l, want, n]) => {
+      const links = [...document.querySelectorAll('.lang-switch a')];
       const box = document.querySelector('.topline .inner').getBoundingClientRect();
-      return document.documentElement.lang === l && !!en && [ko, en].every(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.left >= box.left && b.right <= box.right; })
-        && ko.pathname.endsWith(`/${n}.html`) && !ko.pathname.includes('/en/') && en.pathname.endsWith(`/en/${n}.html`)
-        && (l === 'en' ? en : ko).hasAttribute('aria-current') && !(l === 'en' ? ko : en).hasAttribute('aria-current')
-        && document.querySelectorAll('link[rel="alternate"][hreflang]').length === 3;
-    }, [lang, name]));
-    if (lang === 'en') {
+      const inside = [...links, ...document.querySelectorAll('.theme-switch button')].every(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.left >= box.left && b.right <= box.right + 1; });
+      return document.documentElement.lang === l && inside && links.map(a => `${a.lang} ${a.pathname}`).join() === want.map(([k, p]) => `${k} ${p}`).join()
+        && links.filter(a => a.hasAttribute('aria-current')).map(a => a.lang).join() === l
+        && document.querySelectorAll('link[rel="alternate"][hreflang]').length === n;
+    }, [lang, Object.entries(LANGS).map(([k, dir]) => [k, new URL(`${dir}${pagesOf(k).includes(name) ? name : 'index'}.html`, origin).pathname]),
+      Object.keys(LANGS).filter(k => pagesOf(k).includes(name)).length + (PAGES.includes(name) ? 1 : 0)]));
+    if (lang !== 'ko') {
       const left = await page.evaluate(() => {
         const c = document.body.cloneNode(true);
         c.querySelectorAll('script, style, [lang="ko"]').forEach(e => e.remove());
@@ -71,12 +76,15 @@ async function check(browser, profile, lang) {
     }
     if (name !== 'index') ok(`${name}: 현재 메뉴 표시`, await page.evaluate(n => !!document.querySelector(`.allmenu a[aria-current="page"][href="./${n}.html"]`), name));
   }
-  ok('에이투지체 로드', await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(f => f.family.replace(/"/g, '') === 'ATOZ' && f.status === 'loaded'); }));
+  const font = europe ? 'Outfit' : 'ATOZ';
+  ok(`글꼴 로드(${font})`, await page.evaluate(async (want) => { await document.fonts.ready; const used = [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')); return used.includes(want) && !used.some(f => ['Outfit', 'ATOZ'].includes(f) && f !== want); }, font));
 
   // 2) 예전 원페이지 주소(#Projects)는 새 페이지로 옮겨진다
+  if (!europe) {
   await page.goto(`${base}#Projects`, { waitUntil: 'load' });
   await page.waitForTimeout(500);
   ok('예전 구역 주소 이동(#Projects)', /projects\.html$/.test(page.url()), page.url());
+  }
 
   // 3) 내비게이션
   await open('index');
@@ -109,6 +117,8 @@ async function check(browser, profile, lang) {
   await page.waitForTimeout(300);
   ok('맨 위로 버튼 활성', await page.evaluate(() => document.querySelector('.to-top').classList.contains('on')));
 
+  // 6)~9) 는 독일어·프랑스어판에 없는 페이지다
+  if (!europe) {
   // 6) AI 솔루션: 챗봇·에너지·막대 차트
   await open('solutions');
   await page.locator('#chatbot-demo-messages').scrollIntoViewIfNeeded();
@@ -131,7 +141,7 @@ async function check(browser, profile, lang) {
   await scrollThrough();
   await page.waitForTimeout(2000);
   const charts = await page.evaluate(() => ['energy-chart', 'device-status-chart', 'environment-chart'].filter(id => window.Chart && Chart.getChart(document.getElementById(id))).length);
-  if (lang === 'en') {
+  if (lang !== 'ko') {
     ok('차트·갱신 문구에 한글 없음', await page.evaluate(() => { return !/[가-힣]/.test(JSON.stringify(['energy-chart', 'device-status-chart', 'environment-chart'].map(id => { const d = Chart.getChart(document.getElementById(id)).data; return [d.labels, d.datasets.map(x => x.label)]; }))); }));
   }
   await page.waitForTimeout(5500);
@@ -161,6 +171,8 @@ async function check(browser, profile, lang) {
   await page.click('[data-filter-for="post-list"] [data-filter="ai"]');
   ok('인사이트 필터', await page.evaluate(() => document.querySelectorAll('#post-list > li:not([hidden])').length) === posts.filter(p => p.category === 'ai').length);
 
+  }
+
   // 10) 문의: 이메일 확인하기
   await open('contact');
   const hiddenBefore = await page.evaluate(() => document.querySelector('.contact-reveal-out').hidden && getComputedStyle(document.querySelector('.contact-reveal-out')).display === 'none');
@@ -168,6 +180,17 @@ async function check(browser, profile, lang) {
   await page.click('.contact-reveal-btn', { timeout: 5000 }).catch(e => errors.push('reveal click: ' + e.message.split('\n')[0]));
   await page.waitForTimeout(300);
   ok('이메일 확인하기 버튼', hiddenBefore && await page.evaluate(() => /^mailto:/.test((document.querySelector('.contact-reveal-out a') || {}).href || '')));
+
+  if (europe) {
+    // 독일어·프랑스어판은 동의 없이 방문자를 재지 않는다: 바깥 요청·쿠키가 없어야 한다
+    ok('바깥 서버 요청 없음(방문 통계 포함)', outside.length === 0, [...new Set(outside)].join(' '));
+    ok('쿠키 없음', (await ctx.cookies()).length === 0);
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 700 });
+      await open('index');
+      ok(`${width}px 언어·테마 버튼이 화면 안`, await page.evaluate(() => [...document.querySelectorAll('.lang-switch a, .theme-switch button')].every(a => { const b = a.getBoundingClientRect(); return b.width > 0 && b.left >= 0 && b.right <= innerWidth; })));
+    }
+  }
 
   // 11) 404 는 깊은 경로에서도 스타일을 받는다(<base href="/">)
   // (로컬 서버는 GitHub Pages 처럼 없는 주소에 404.html 을 내주지 않으므로 파일을 직접 연다)

@@ -18,7 +18,7 @@ import { PurgeCSS } from 'purgecss';
 import { transform as cssTransform } from 'lightningcss';
 import { transform as jsTransform } from 'esbuild';
 import { LANGS, STRINGS } from './i18n.mjs';
-import { useLang, alternates, parsePage, renderPage, loadData, outName, areaPages } from './pages.mjs';
+import { useLang, registerPages, alternates, parsePage, renderPage, loadData, outName, areaPages } from './pages.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const r = (...p) => path.join(ROOT, ...p);
@@ -31,6 +31,7 @@ const CSS_SOURCES = ['site.css'];
 
 // 실행 순서. 각 스크립트는 자기 요소가 없는 페이지에서는 아무것도 하지 않는다.
 const JS_SOURCES = [
+  'i18n.js',
   'shell.js',
   'filters.js',
   'lightbox.js',
@@ -51,7 +52,7 @@ const hash = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slic
 const read = (...p) => fs.readFileSync(r(...p), 'utf8');
 
 // _src/pages 의 손으로 쓴 페이지 + _src/areas.json 으로 만드는 사업 분야 하위 영역 페이지
-// 영어는 _src/en/ 의 같은 이름 원고를 쓴다(404 는 GitHub Pages 가 루트 것만 쓰므로 없다)
+// 다른 언어는 _src/<언어>/ 의 같은 이름 원고를 쓴다(404 는 GitHub Pages 가 루트 것만 쓰므로 없다)
 function loadLocale(lang) {
   useLang(lang);
   const dir = lang === 'ko' ? r('_src', 'pages') : r('_src', lang, 'pages');
@@ -59,13 +60,15 @@ function loadLocale(lang) {
   const sources = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort()
     .map((f) => parsePage(fs.readFileSync(path.join(dir, f), 'utf8'), f))
     .concat(areaPages(ROOT, data));
+  registerPages(lang, sources.map((p) => p.meta.key));
   return { lang, data, sources };
 }
 const locales = LANGS.map(loadLocale);
-const [koKeys, ...otherKeys] = locales.map((l) => l.sources.map((p) => p.meta.key).filter((k) => k !== '404').sort());
-for (const keys of otherKeys) {
-  const diff = [...koKeys.filter((k) => !keys.includes(k)), ...keys.filter((k) => !koKeys.includes(k))];
-  if (diff.length) throw new Error(`두 언어의 페이지가 다르다: ${diff.join(', ')}`);
+// 한국어와 영어는 페이지 구성이 같다. 독일어와 프랑스어는 고른 페이지만 있고 서로 같다
+const [koKeys, enKeys, deKeys, frKeys] = locales.map((l) => l.sources.map((p) => p.meta.key).filter((k) => k !== '404').sort());
+for (const [a, b] of [[koKeys, enKeys], [deKeys, frKeys]]) {
+  const diff = [...a.filter((k) => !b.includes(k)), ...b.filter((k) => !a.includes(k))];
+  if (diff.length) throw new Error(`짝이 되는 두 언어의 페이지가 다르다: ${diff.join(', ')}`);
 }
 
 async function buildCss(htmlForPurge) {
@@ -125,6 +128,16 @@ const cssBuf = await buildCss(draft);
 const jsBuf = await buildJs();
 const refs = { css: `site.${hash(cssBuf)}.css`, js: `site.${hash(jsBuf)}.js` };
 const pages = renderAll(refs);
+for (const p of pages) if (/>undefined<|"undefined"|undefined [<(]/.test(p.html)) throw new Error(`${p.file}: i18n.mjs 에 빠진 문구가 있다`);
+
+// 독일어·프랑스어판의 글자는 모두 Outfit 서브셋(site.css 의 unicode-range)에 있어야 한다. 없으면 그 글자만 다른 글꼴로 보인다
+const ranges = read('_src', 'css', 'site.css').match(/font-family: 'Outfit'[^}]*unicode-range: ([^;]+);/)[1].split(',')
+  .map((x) => x.trim().slice(2).split('-').map((h) => parseInt(h, 16)));
+for (const p of pages.filter((x) => STRINGS[x.lang].fonts[0].startsWith('outfit'))) {
+  const text = p.html.replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '').replace(/<(\w+)[^>]* lang="ko"[^>]*>[\s\S]*?<\/\1>(<span class="code"[^>]*>KO<\/span><\/a>)?/g, '');
+  const bad = [...new Set(text)].filter((c) => c > ' ' && !ranges.some(([a, b = a]) => c.codePointAt(0) >= a && c.codePointAt(0) <= b));
+  if (bad.length) throw new Error(`${p.file}: 글꼴에 없는 글자 ${bad.map((c) => `${c}(U+${c.codePointAt(0).toString(16)})`).join(' ')}`);
+}
 const outputs = [
   ...pages.map((p) => ({ file: r(p.file), buf: Buffer.from(p.html), label: p.file })),
   { file: r('sitemap.xml'), buf: Buffer.from(sitemap(pages)), label: 'sitemap.xml' },
